@@ -46,3 +46,8 @@ for _l, (_k, _yt, _ytx) in _K.items():
 _Z = {"en":("Explore the map","Back","Google Maps"),"pt":("Explorar o mapa","Voltar","Google Maps"),"es":("Explorar el mapa","Volver","Google Maps"),
  "it":("Esplora la mappa","Indietro","Google Maps"),"fr":("Explorer la carte","Retour","Google Maps"),"de":("Karte erkunden","Zurück","Google Maps")}
 for _l,(_a,_b,_c) in _Z.items(): T[_l].update(zm=_a,back=_b,gm=_c)
+
+_D = {"en":("Day","Testing"),"pt":("Dia","Testes"),"es":("Día","Test"),"it":("Giorno","Test"),"fr":("Jour","Essais"),"de":("Tag","Testfahrten")}
+for _l,(_d,_t) in _D.items():
+    T[_l]["test"]=_t
+    for _n in range(1,5): T[_l]["ss"][f"day{_n}"]=f"{_d} {_n}"

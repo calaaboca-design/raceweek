@@ -274,7 +274,7 @@ function render(){
     html+=`<div class="ev${home?" home":""}${past?" past":""}${st.open[id]?" open":""}" data-id="${id}">
 <button aria-expanded="${!!st.open[id]}"><div class="date">${d1===d2?esc(d2):esc(d1)+"–"+esc(d2)}<small>${esc(mon)}</small></div>
 <div><span class="tag t-${e.s}">${SN[e.s]}</span> <h3>${esc(e.n)}</h3>
-<div class="meta"><span>${esc(e.city)}, ${esc(rn(e.cc))}</span>${e.r&&!["tt","n24","pikes","goodwood","dakar"].includes(e.s)?`<span>${l.rnd} ${e.r}</span>`:""}${e.sp&&e.s==="f1"?`<span class="chip">${l.sprint}</span>`:""}${e.dh?`<span class="chip">${l.dh}</span>`:""}${e.cl?`<span class="chip">${l.big1}</span>`:""}${e.len?`<span class="chip">${esc(e.len)}</span>`:""}${home?`<span class="chip home">${esc(l.homeChip)}</span>`:""}</div></div>
+<div class="meta"><span>${esc(e.city)}, ${esc(rn(e.cc))}</span>${e.r&&!["tt","n24","pikes","goodwood","dakar"].includes(e.s)?`<span>${l.rnd} ${e.r}</span>`:""}${e.sp&&e.s==="f1"?`<span class="chip">${l.sprint}</span>`:""}${e.t?`<span class="chip">${esc(l.test)}</span>`:""}${e.dh?`<span class="chip">${l.dh}</span>`:""}${e.cl?`<span class="chip">${l.big1}</span>`:""}${e.len?`<span class="chip">${esc(e.len)}</span>`:""}${home?`<span class="chip home">${esc(l.homeChip)}</span>`:""}</div></div>
 <span class="arr">›</span></button>
 <div class="panel"><div class="map">${st.open[id]?mapSvg(e):""}</div><div><span class="chip${e.o?" home":""}">${esc(e.o?l.off:l.est)}</span><div class="ss">${e.ss.map(([k,t])=>`<div class="${k==="race"?"rc":""}"><span>${esc(sname(e,k))}</span><span>${esc(fmt(t,{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}))}${gcal(e,k,t)}</span></div>`).join("")}</div><div class="watch">${watch(e)}</div></div></div></div>`;
   }

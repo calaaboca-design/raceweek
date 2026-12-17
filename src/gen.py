@@ -293,6 +293,22 @@ for i,(d,n,city,cc,tz) in enumerate(mx,1):
     add("mxgp",i,"MXGP of "+n,"Motocross track, "+city,city,cc,tz,[("=MXGP race 1",d,"14:15"),("=MXGP race 2",d,"17:10")],nomap=1)
 add("pikes",1,"Pikes Peak Hill Climb","Pikes Peak Highway","Colorado Springs","US","America/Denver",[("=Race day",  "2027-06-27","08:00")],cl=1,nomap=1)
 add("goodwood",1,"Goodwood Festival of Speed","Goodwood hill","Chichester","GB","Europe/London",[("=Gates open","2027-07-15","08:00"),("=Sunday shootout","2027-07-18","15:00")],nomap=1)
+# Pre-season and official tests (t=1). Dates official; daily start times estimated.
+def test(s,n,c,city,cc,tz,days,hm):
+    add(s,0,n,c,city,cc,tz,[(f"day{i+1}",d,hm) for i,d in enumerate(days)],t=1)
+test("f1","Pre-season testing","Bahrain International Circuit","Sakhir","BH","Asia/Bahrain",["2027-02-24","2027-02-25","2027-02-26","2027-02-27"],"10:00")
+test("motogp","Sepang Shakedown","Sepang International Circuit","Sepang","MY","Asia/Kuala_Lumpur",["2027-01-29","2027-01-30"],"10:00")
+test("motogp","Sepang Test","Sepang International Circuit","Sepang","MY","Asia/Kuala_Lumpur",["2027-01-31","2027-02-01"],"10:00")
+test("motogp","Buriram Test","Chang International Circuit","Buriram","TH","Asia/Bangkok",["2027-02-06","2027-02-07"],"10:00")
+test("moto3","Jerez Test","Circuito de Jerez","Jerez","ES","Europe/Madrid",["2027-02-18","2027-02-19"],"09:00")
+test("moto2","Jerez Test","Circuito de Jerez","Jerez","ES","Europe/Madrid",["2027-02-20","2027-02-21"],"09:00")
+test("wsbk","Jerez Test","Circuito de Jerez","Jerez","ES","Europe/Madrid",["2027-01-20","2027-01-21"],"09:30")
+test("wsbk","Portimão Test","Algarve International Circuit","Portimão","PT","Europe/Lisbon",["2027-01-26","2027-01-27"],"09:30")
+test("wsbk","Phillip Island Test","Phillip Island Grand Prix Circuit","Phillip Island","AU","Australia/Melbourne",["2027-02-15","2027-02-16"],"10:00")
+test("imsa","Roar Before the Rolex 24","Daytona International Speedway","Daytona Beach","US",ET,["2027-01-22","2027-01-23","2027-01-24"],"09:00")
+test("wec","Prologue","Lusail International Circuit","Lusail","QA","Asia/Qatar",["2027-03-21","2027-03-22"],"10:00")
+test("indycar","Phoenix Open Test","Phoenix Raceway","Avondale","US",MT,["2027-02-23","2027-02-24"],"10:00")
+test("indycar","Indy 500 Open Test","Indianapolis Motor Speedway (oval)","Indianapolis","US",ET,["2027-05-04","2027-05-05"],"09:00")
 for e in ev:
     if e["n"] in("Monaco GP","24 Hours of Le Mans") : e["cl"]=1
 ev.sort(key=lambda e:e["ss"][-1][1])
