@@ -40,17 +40,24 @@ def opath(fn):
         if o[-1]!=q[-1]: o.append(q[-1])
         out+="M"+"L".join(f"{x:g} {y:g}" for x,y in o)
     return out
-ev=json.load(open("data.json")); maps={}
+def center(f):
+    if f.startswith("osm:"):
+        allp=[p for l in json.load(open("osm/"+f[4:]+".json")) for p in l]
+    else:
+        g=json.load(open(base+f+".geojson"))["features"][0]["geometry"]; cs=g["coordinates"]
+        allp=cs[0] if g["type"]=="Polygon" else [p for l in cs for p in l] if g["type"]=="MultiLineString" else cs
+    return [round(sum(p[1] for p in allp)/len(allp),3),round(sum(p[0] for p in allp)/len(allp),3)]
+ev=json.load(open("data.json")); maps={}; LLc={}
 for e in ev:
     f=M.get(e["c"])
     of="osm/"+e["c"]+".json"
     if not f and os.path.exists(of):
         f="osm:"+e["c"]
         if f not in maps: maps[f]=opath(of)
-        e["m"]=f; continue
+        e["m"]=f; e["ll"]=LLc.setdefault(f,center(f)); continue
     if f:
         if f not in maps: maps[f]=path(f)
-        e["m"]=f
+        e["m"]=f; e["ll"]=LLc.setdefault(f,center(f))
 print(len(maps),"maps;", sum('m' in e for e in ev),"of",len(ev),"events;",sum(len(v) for v in maps.values()),"bytes")
 print("missing:",sorted({e["c"] for e in ev if "m" not in e}))
 json.dump(ev,open("data.json","w"),ensure_ascii=False,separators=(',',':'))

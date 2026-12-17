@@ -208,11 +208,10 @@ for i,(n,c,city,tz,d) in enumerate(sc,1):
     cc="NZ" if "Auckland" in tz else "AU"; b="Bathurst" in n
     add("supercars",i,n,c,city,cc,tz,[("race",d,"11:15" if b else "14:00")],cl=1 if b else 0)
 # Classic one-off events
-add("classic",1,"Isle of Man TT","Snaefell Mountain Course","Douglas","IM","Europe/Isle_of_Man",[
+add("tt",1,"Isle of Man TT","Snaefell Mountain Course","Douglas","IM","Europe/Isle_of_Man",[
  ("=Superbike TT","2027-06-05","13:00"),("=Supersport TT 1","2027-06-06","13:00"),("=Superstock TT","2027-06-08","10:45"),("=Sidecar TT 1","2027-06-08","14:00"),
  ("=Supersport TT 2","2027-06-09","10:45"),("=Sportbike TT 1","2027-06-09","14:00"),("=Senior TT (100th)","2027-06-11","13:00"),("=Sidecar TT 2","2027-06-12","10:45"),("=Sportbike TT 2","2027-06-12","14:00")],cl=1)
-add("classic",2,"Nürburgring 24 Hours","Nürburgring Nordschleife","Nürburg","DE","Europe/Berlin",[("race","2027-05-29","15:30")],len="24h",cl=1)
-add("classic",3,"24 Hours of Spa","Spa-Francorchamps","Stavelot","BE","Europe/Brussels",[("race","2027-06-26","16:30")],len="24h",cl=1)
+add("n24",1,"Nürburgring 24 Hours","Nürburgring Nordschleife","Nürburg","DE","Europe/Berlin",[("race","2027-05-29","15:30")],len="24h",cl=1)
 # F2 / F3 on F1 weekends (estimated times relative to the F1 race)
 F1I={x[0]:x for x in f1}
 def feeder(s,gps,sched):
@@ -292,9 +291,8 @@ mx=[("2027-02-28","Andalucia","Almonte","ES","Europe/Madrid"),("2027-03-14","Arg
 ("2027-09-19","Australia","Darwin","AU","Australia/Darwin"),("2027-10-03","Switzerland","Payerne","CH","Europe/Zurich")]
 for i,(d,n,city,cc,tz) in enumerate(mx,1):
     add("mxgp",i,"MXGP of "+n,"Motocross track, "+city,city,cc,tz,[("=MXGP race 1",d,"14:15"),("=MXGP race 2",d,"17:10")],nomap=1)
-add("classic",4,"Pikes Peak Hill Climb","Pikes Peak Highway","Colorado Springs","US","America/Denver",[("=Race day",  "2027-06-27","08:00")],cl=1,nomap=1)
-add("classic",5,"Goodwood Festival of Speed","Goodwood hill","Chichester","GB","Europe/London",[("=Gates open","2027-07-15","08:00"),("=Sunday shootout","2027-07-18","15:00")],nomap=1)
-ev[:]=[e for e in ev if e["n"]!="24 Hours of Spa" or e["s"]!="classic"]
+add("pikes",1,"Pikes Peak Hill Climb","Pikes Peak Highway","Colorado Springs","US","America/Denver",[("=Race day",  "2027-06-27","08:00")],cl=1,nomap=1)
+add("goodwood",1,"Goodwood Festival of Speed","Goodwood hill","Chichester","GB","Europe/London",[("=Gates open","2027-07-15","08:00"),("=Sunday shootout","2027-07-18","15:00")],nomap=1)
 for e in ev:
     if e["n"] in("Monaco GP","24 Hours of Le Mans") : e["cl"]=1
 ev.sort(key=lambda e:e["ss"][-1][1])

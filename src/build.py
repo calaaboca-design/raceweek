@@ -1,6 +1,6 @@
 """Rebuild index.html. Edit these, then run: python3 build.py  (i18n.py = UI text in 6 languages; osm/*.json = circuit outlines fetched from OpenStreetMap by osmfetch.py)
  - gen.py: race dates + estimated session times (local times per circuit)
- - official.json: official session times, key "<series>-<round>" (series keys: f1 f2 f3 motogp moto2 moto3 wec fe indycar nascar imsa wrc dakar wsbk supercars supergt dtm classic) -> [[session, UTC ISO "YYYY-MM-DDTHH:MMZ"], ...]
+ - official.json: official session times, key "<series>-<round>" (series keys: f1 f2 f3 motogp moto2 moto3 wec fe indycar nascar imsa wrc dakar wsbk supercars supergt dtm tt n24 pikes goodwood ...) -> [[session, UTC ISO "YYYY-MM-DDTHH:MMZ"], ...]
    sessions: f1 fp1 fp2 fp3 sq sprint quali race | motogp fp1 prac quali sprint race | wec hyper race
    others: prac feature quali race quali1 race1 quali2 race2 start power prologue stage1 finish superpole spr; "=Name" = literal label
  - watch.json: where to watch per country/series
@@ -25,8 +25,9 @@ def wxy(ll):
     lat,lon=ll; y=-math.degrees(math.log(math.tan(math.pi/4+math.radians(lat)/2)))
     return [round((lon+180)/WD["step"]-.5,2),round((y-WD["y0"])/WD["step"],2)]
 for e in ev:
-    if e.get("m") in MP: continue
-    if not venues.attach(e): print("no location for",e["s"],e["c"],e.get("city")); continue
+    if e.get("m") not in MP:
+        e.pop("m",None); e.pop("ll",None)
+        if not venues.attach(e): print("no location for",e["s"],e["c"],e.get("city")); continue
     e["w"]=wxy(e.pop("ll"))
     if "ll2" in e: e["w2"]=wxy(e.pop("ll2"))
 seen={}
@@ -39,6 +40,6 @@ ev.sort(key=lambda e:e["ss"][-1][1])
 meta=json.load(open("meta.json"))
 t=open("tpl.html").read()
 j=lambda x:json.dumps(x,ensure_ascii=False,separators=(',',':'))
-o=t.replace('__DATA__',j(ev)).replace('__MAPS__',open('maps.json').read()).replace('__WATCH__',j(json.load(open('watch.json')))).replace('__CHECKED__',meta["checked"]).replace('__YT__',j({k:v for k,v in json.load(open('youtube.json')).items() if not k.startswith('_')})).replace('__WORLD__',WD['d']).replace('__I18N__',j(__import__('i18n').T))
+o=t.replace('__DATA__',j(ev)).replace('__MAPS__',open('maps.json').read()).replace('__WATCH__',j(json.load(open('watch.json')))).replace('__CHECKED__',meta["checked"]).replace('__YT__',j({k:v for k,v in json.load(open('youtube.json')).items() if not k.startswith('_')})).replace('__WORLD__',WD['d']).replace('__WH__',str(WD['rows'])).replace('__I18N__',j(__import__('i18n').T))
 open("index.html","w").write(o)
 print("built:",len(ev),"events,",sum(1 for e in ev if e.get("o")),"with official times")

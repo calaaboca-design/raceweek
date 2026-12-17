@@ -33,7 +33,7 @@ def land(lon, lat):
     for P, (a, b, c, d) in zip(polys, bb):
         if a <= lon <= b and c <= lat <= d and inside(lon, lat, P[0]) and not any(inside(lon, lat, h) for h in P[1:]): return True
     return False
-STEP = 1.0
+STEP = 2.5
 Y0 = -M(78)
 rows = []
 yi = 0
@@ -48,5 +48,5 @@ while Y0 + yi*STEP <= -M(-56):
     if run is not None: rows.append(f"M{run} {yi}h{xi-1-run}.5")
     yi += 1
 d = "".join(rows)
-json.dump({"d": d, "step": STEP, "y0": Y0}, open('world.json', 'w'))
+json.dump({"d": d, "step": STEP, "y0": Y0, "rows": yi}, open('world.json', 'w'))
 print(len(d), "chars")

@@ -1,14 +1,116 @@
 {
  "_doc": "Free live streams on YouTube. Per series: [name, url, only-countries or null, not-in-countries or null, event-name filter or null]. Checked 2026-12-17.",
- "imsa": [["IMSA", "https://www.youtube.com/@IMSA/streams", null, ["US","CA"], null],
-          ["Grande Prêmio", "https://www.youtube.com/@grandepremio/streams", ["BR"], null, null]],
- "gtwc": [["GT World", "https://www.youtube.com/@GTWorld/streams", null, null, null],
-          ["Grande Prêmio", "https://www.youtube.com/@grandepremio/streams", ["BR"], null, null]],
- "dtm":  [["DTM", "https://www.youtube.com/@DTM/streams", null, ["DE","AT","CH"], null]],
- "wec":  [["Grande Prêmio", "https://www.youtube.com/@grandepremio/streams", ["BR"], null, null]],
- "fe":   [["Grande Prêmio", "https://www.youtube.com/@grandepremio/streams", ["BR"], null, null],
-          ["Formula E (practice)", "https://www.youtube.com/@FIAFormulaE/streams", null, null, null]],
- "classic": [["24h Nürburgring", "https://www.24h-rennen.de/en/", null, ["FR","US","CA","HU"], "Nürburgring"],
-             ["Grande Prêmio", "https://www.youtube.com/@grandepremio/streams", ["BR"], null, "Nürburgring"],
-             ["Goodwood Road & Racing", "https://www.goodwood.com/grr/event-coverage/festival-of-speed/live-stream", null, null, "Goodwood"]]
+ "imsa": [
+  [
+   "IMSA",
+   "https://www.youtube.com/@IMSA/streams",
+   null,
+   [
+    "US",
+    "CA"
+   ],
+   null
+  ],
+  [
+   "Grande Prêmio",
+   "https://www.youtube.com/@grandepremio/streams",
+   [
+    "BR"
+   ],
+   null,
+   null
+  ]
+ ],
+ "gtwc": [
+  [
+   "GT World",
+   "https://www.youtube.com/@GTWorld/streams",
+   null,
+   null,
+   null
+  ],
+  [
+   "Grande Prêmio",
+   "https://www.youtube.com/@grandepremio/streams",
+   [
+    "BR"
+   ],
+   null,
+   null
+  ]
+ ],
+ "dtm": [
+  [
+   "DTM",
+   "https://www.youtube.com/@DTM/streams",
+   null,
+   [
+    "DE",
+    "AT",
+    "CH"
+   ],
+   null
+  ]
+ ],
+ "wec": [
+  [
+   "Grande Prêmio",
+   "https://www.youtube.com/@grandepremio/streams",
+   [
+    "BR"
+   ],
+   null,
+   null
+  ]
+ ],
+ "fe": [
+  [
+   "Grande Prêmio",
+   "https://www.youtube.com/@grandepremio/streams",
+   [
+    "BR"
+   ],
+   null,
+   null
+  ],
+  [
+   "Formula E (practice)",
+   "https://www.youtube.com/@FIAFormulaE/streams",
+   null,
+   null,
+   null
+  ]
+ ],
+ "n24": [
+  [
+   "24h Nürburgring",
+   "https://www.24h-rennen.de/en/",
+   null,
+   [
+    "FR",
+    "US",
+    "CA",
+    "HU"
+   ],
+   null
+  ],
+  [
+   "Grande Prêmio",
+   "https://www.youtube.com/@grandepremio/streams",
+   [
+    "BR"
+   ],
+   null,
+   null
+  ]
+ ],
+ "goodwood": [
+  [
+   "Goodwood Road & Racing",
+   "https://www.goodwood.com/grr/event-coverage/festival-of-speed/live-stream",
+   null,
+   null,
+   null
+  ]
+ ]
 }

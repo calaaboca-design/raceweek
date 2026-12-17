@@ -269,13 +269,6 @@
     "guide"
    ]
   ],
-  "classic": [
-   [
-    "TT+ (Isle of Man TT)",
-    "https://www.iomttraces.com/",
-    "pay"
-   ]
-  ],
   "f2": [
    [
     "F1 TV",
@@ -358,6 +351,34 @@
     "MXGP-TV",
     "https://www.mxgp-tv.com/",
     "pay"
+   ]
+  ],
+  "tt": [
+   [
+    "TT+",
+    "https://www.iomttraces.com/",
+    "pay"
+   ]
+  ],
+  "n24": [
+   [
+    "24h Nürburgring",
+    "https://www.24h-rennen.de/en/",
+    "guide"
+   ]
+  ],
+  "pikes": [
+   [
+    "Pikes Peak Hill Climb",
+    "https://ppihc.org/",
+    "guide"
+   ]
+  ],
+  "goodwood": [
+   [
+    "Goodwood",
+    "https://www.goodwood.com/",
+    "guide"
    ]
   ]
  },
