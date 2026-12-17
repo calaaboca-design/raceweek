@@ -14,7 +14,14 @@ def ring(ix):
     for i in ix:
         p = arcs[i] if i >= 0 else arcs[~i][::-1]
         out.extend(p if not out else p[1:])
-    return out
+    # unwrap longitudes so rings crossing the date line stay continuous (may extend past ±180)
+    u = [out[0]]
+    for x, y in out[1:]:
+        px = u[-1][0]
+        while x - px > 180: x -= 360
+        while px - x > 180: x += 360
+        u.append((x, y))
+    return u
 polys = []
 for g in topo['objects']['land']['geometries']:
     ps = g['arcs'] if g['type'] == 'MultiPolygon' else [g['arcs']]
@@ -29,9 +36,10 @@ def inside(lon, lat, r):
         j = i
     return c
 bb = [(min(p[0] for p in P[0]), max(p[0] for p in P[0]), min(p[1] for p in P[0]), max(p[1] for p in P[0])) for P in polys]
-def land(lon, lat):
+def land(lon0, lat):
     for P, (a, b, c, d) in zip(polys, bb):
-        if a <= lon <= b and c <= lat <= d and inside(lon, lat, P[0]) and not any(inside(lon, lat, h) for h in P[1:]): return True
+        for lon in (lon0, lon0 + 360, lon0 - 360):
+            if a <= lon <= b and c <= lat <= d and inside(lon, lat, P[0]) and not any(inside(lon, lat, h) for h in P[1:]): return True
     return False
 STEP = 2.5
 Y0 = -M(78)
