@@ -1,0 +1,510 @@
+{
+"BR": {
+"f1": [
+[
+"TV Globo",
+"https://ge.globo.com/motor/formula-1/",
+"free"
+],
+[
+"sportv",
+"https://sportv.globo.com/",
+"pay"
+],
+[
+"Globoplay",
+"https://globoplay.globo.com/",
+"pay"
+]
+],
+"motogp": [
+[
+"ESPN",
+"https://www.espn.com.br/",
+"pay"
+],
+[
+"Disney+",
+"https://www.disneyplus.com/pt-br",
+"pay"
+]
+],
+"wec": [
+[
+"BandSports",
+"https://www.band.uol.com.br/bandsports",
+"pay"
+],
+[
+"Esporte na Band (YouTube)",
+"https://www.youtube.com/results?search_query=esporte+na+band+wec",
+"free"
+],
+[
+"Grande Prêmio (GPTV)",
+"https://www.grandepremio.com.br/",
+"free"
+]
+]
+},
+"PT": {
+"f1": [
+[
+"DAZN",
+"https://www.dazn.com/pt-PT",
+"pay"
+]
+],
+"motogp": [
+[
+"Sport TV",
+"https://www.sporttv.pt/",
+"pay"
+]
+],
+"wec": [
+[
+"FIA WEC TV",
+"https://www.fiawec.com/",
+"pay"
+]
+]
+},
+"US": {
+"f1": [
+[
+"Apple TV",
+"https://tv.apple.com/",
+"pay"
+]
+],
+"motogp": [
+[
+"ESPN",
+"https://www.espn.com/",
+"pay"
+]
+],
+"wec": [
+[
+"HBO Max",
+"https://www.hbomax.com/",
+"pay"
+]
+],
+"indycar": [
+[
+"FOX",
+"https://www.foxsports.com/motor/indycar",
+"free"
+],
+[
+"FOX One",
+"https://www.foxsports.com/",
+"pay"
+]
+],
+"nascar": [
+[
+"FOX",
+"https://www.foxsports.com/nascar",
+"free"
+],
+[
+"Prime Video",
+"https://www.amazon.com/primevideo",
+"pay"
+],
+[
+"TNT Sports",
+"https://www.tntdrama.com/",
+"pay"
+],
+[
+"NBC / Peacock",
+"https://www.nbcsports.com/motor-sports/nascar",
+"free"
+]
+],
+"imsa": [
+[
+"NBC / Peacock",
+"https://www.nbcsports.com/motor-sports/imsa",
+"free"
+]
+],
+"supercross": [
+[
+"Peacock",
+"https://www.peacocktv.com/",
+"pay"
+]
+]
+},
+"GB": {
+"f1": [
+[
+"Sky Sports F1",
+"https://www.skysports.com/f1",
+"pay"
+],
+[
+"NOW",
+"https://www.nowtv.com/",
+"pay"
+],
+[
+"Channel 4",
+"https://www.channel4.com/",
+"hl"
+]
+],
+"motogp": [
+[
+"TNT Sports",
+"https://www.tntsports.co.uk/",
+"pay"
+],
+[
+"HBO Max",
+"https://www.hbomax.com/gb",
+"pay"
+],
+[
+"Quest",
+"https://www.discoveryplus.com/gb/channel/quest",
+"hl"
+]
+],
+"wec": [
+[
+"TNT Sports",
+"https://www.tntsports.co.uk/",
+"pay"
+],
+[
+"HBO Max",
+"https://www.hbomax.com/gb",
+"pay"
+]
+],
+"btcc": [
+[
+"ITV4",
+"https://www.itv.com/",
+"free"
+]
+]
+},
+"XX": {
+"f1": [
+[
+"F1 TV",
+"https://f1tv.formula1.com/",
+"pay"
+]
+],
+"motogp": [
+[
+"MotoGP VideoPass",
+"https://www.motogp.com/en/videopass",
+"pay"
+]
+],
+"wec": [
+[
+"FIA WEC TV",
+"https://www.fiawec.com/",
+"pay"
+]
+],
+"fe": [
+[
+"Formula E",
+"https://www.fiaformulae.com/",
+"guide"
+]
+],
+"indycar": [
+[
+"IndyCar",
+"https://www.indycar.com/",
+"guide"
+]
+],
+"nascar": [
+[
+"NASCAR",
+"https://www.nascar.com/",
+"guide"
+]
+],
+"imsa": [
+[
+"IMSA",
+"https://www.imsa.com/",
+"guide"
+]
+],
+"wrc": [
+[
+"WRC+",
+"https://www.wrc.com/",
+"pay"
+]
+],
+"dakar": [
+[
+"Dakar",
+"https://www.dakar.com/",
+"guide"
+]
+],
+"wsbk": [
+[
+"WorldSBK VideoPass",
+"https://www.worldsbk.com/en/videopass",
+"pay"
+]
+],
+"supercars": [
+[
+"Supercars",
+"https://www.supercars.com/",
+"guide"
+]
+],
+"classic": [
+[
+"TT+ (Isle of Man TT)",
+"https://www.iomttraces.com/",
+"pay"
+],
+[
+"24h Nürburgring (YouTube)",
+"https://www.24h-rennen.de/",
+"free"
+],
+[
+"GT World (YouTube, Spa 24h)",
+"https://www.youtube.com/@GTWorld",
+"free"
+]
+],
+"f2": [
+[
+"F1 TV",
+"https://f1tv.formula1.com/",
+"pay"
+]
+],
+"f3": [
+[
+"F1 TV",
+"https://f1tv.formula1.com/",
+"pay"
+]
+],
+"moto2": [
+[
+"MotoGP VideoPass",
+"https://www.motogp.com/en/videopass",
+"pay"
+]
+],
+"moto3": [
+[
+"MotoGP VideoPass",
+"https://www.motogp.com/en/videopass",
+"pay"
+]
+],
+"supergt": [
+[
+"Super GT",
+"https://supergt.net/",
+"guide"
+]
+],
+"dtm": [
+[
+"DTM",
+"https://www.dtm.com/",
+"guide"
+]
+],
+"superformula": [
+[
+"Super Formula",
+"https://superformula.net/",
+"guide"
+]
+],
+"gtwc": [
+[
+"GT World (YouTube)",
+"https://www.youtube.com/@GTWorld",
+"free"
+]
+],
+"btcc": [
+[
+"BTCC",
+"https://www.btcc.net/",
+"guide"
+]
+],
+"motoamerica": [
+[
+"MotoAmerica",
+"https://www.motoamerica.com/",
+"guide"
+]
+],
+"supercross": [
+[
+"SuperMotocross",
+"https://www.supermotocross.com/",
+"guide"
+]
+],
+"mxgp": [
+[
+"MXGP-TV",
+"https://www.mxgp-tv.com/",
+"pay"
+]
+]
+},
+"AR": {
+"f1": [
+[
+"ESPN",
+"https://www.espn.com.ar/",
+"pay"
+],
+[
+"Disney+",
+"https://www.disneyplus.com/es-ar",
+"pay"
+]
+],
+"motogp": [
+[
+"ESPN",
+"https://www.espn.com.ar/",
+"pay"
+],
+[
+"Disney+",
+"https://www.disneyplus.com/es-ar",
+"pay"
+]
+]
+},
+"MX": {
+"f1": [
+[
+"TUDN",
+"https://www.tudn.com/",
+"free"
+],
+[
+"Sky Sports",
+"https://www.sky.com.mx/",
+"pay"
+],
+[
+"Izzi",
+"https://www.izzi.mx/",
+"pay"
+]
+],
+"motogp": [
+[
+"ESPN",
+"https://www.espn.com.mx/",
+"pay"
+],
+[
+"Disney+",
+"https://www.disneyplus.com/es-mx",
+"pay"
+]
+]
+},
+"ES": {
+"f1": [
+[
+"DAZN",
+"https://www.dazn.com/es-ES",
+"pay"
+]
+],
+"motogp": [
+[
+"DAZN",
+"https://www.dazn.com/es-ES",
+"pay"
+]
+]
+},
+"IT": {
+"f1": [
+[
+"Sky Sport F1",
+"https://sport.sky.it/formula-1",
+"pay"
+]
+],
+"motogp": [
+[
+"Sky Sport MotoGP",
+"https://sport.sky.it/motogp",
+"pay"
+]
+]
+},
+"FR": {
+"f1": [
+[
+"Canal+",
+"https://www.canalplus.com/",
+"pay"
+]
+],
+"motogp": [
+[
+"Canal+",
+"https://www.canalplus.com/",
+"pay"
+]
+]
+},
+"DE": {
+"f1": [
+[
+"Sky Deutschland",
+"https://www.sky.de/",
+"pay"
+],
+[
+"RTL",
+"https://www.rtl.de/",
+"free"
+]
+],
+"motogp": [
+[
+"Sky Deutschland",
+"https://www.sky.de/",
+"pay"
+],
+[
+"DF1",
+"https://www.df1.de/",
+"pay"
+]
+]
+}
+}
