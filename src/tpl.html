@@ -175,7 +175,7 @@ const CHECKED="__CHECKED__";
 const T=__I18N__;
 const F=(s,o)=>s.replace(/\{(\w+)\}/g,(_,k)=>o[k]);
 const C=[["BR","pt"],["US","en"],["AR","es"],["MX","es"],["AL","en"],["AD","es"],["AT","de"],["BY","en"],["BE","fr"],["BA","en"],["BG","en"],["HR","en"],["CY","en"],["CZ","en"],["DK","en"],["EE","en"],["FI","en"],["FR","fr"],["DE","de"],["GR","en"],["HU","en"],["IS","en"],["IE","en"],["IT","it"],["XK","en"],["LV","en"],["LI","de"],["LT","en"],["LU","fr"],["MT","en"],["MD","en"],["MC","fr"],["ME","en"],["NL","en"],["MK","en"],["NO","en"],["PL","en"],["PT","pt"],["RO","en"],["RU","ru"],["SM","it"],["RS","en"],["SK","en"],["SI","en"],["ES","es"],["SE","en"],["CH","de"],["TR","en"],["UA","en"],["GB","en"],["VA","it"],["CA","en"],["CL","es"],["CO","es"],["JP","ja"],["CN","zh"],["IN","hi"],["AU","en"],["NZ","en"],["ZA","en"],["XX","en"]];
-const AMR=["BR", "US", "CA", "AR", "MX", "CL", "CO"],ASR=["JP", "CN", "IN", "AU", "NZ", "ZA"];
+const AMR=["BR", "US", "CA", "AR", "MX", "CL", "CO"],ASR=["JP","CN","IN","AU","NZ","ZA"],RG3=[["rAsia",["JP","CN","IN"]],["rOc",["AU","NZ"]],["rAf",["ZA"]]];
 const LN={pt:"Português",en:"English",es:"Español",it:"Italiano",fr:"Français",de:"Deutsch",ja:"日本語",zh:"中文",ru:"Русский",hi:"हिन्दी"};
 const LC=Object.fromEntries(C.filter(x=>x[0]!=="XX").map(([c,l])=>[c,l+"-"+c]));
 const SN={superformula:"Super Formula",gtwc:"GT World",btcc:"BTCC",motoamerica:"MotoAmerica",supercross:"Supercross",mxgp:"MXGP",f2:"F2",f3:"F3",moto2:"Moto2",moto3:"Moto3",supergt:"Super GT",dtm:"DTM",f1:"F1",motogp:"MotoGP",wec:"WEC",fe:"Formula E",indycar:"IndyCar",nascar:"NASCAR",imsa:"IMSA",wrc:"WRC",dakar:"Dakar",wsbk:"WorldSBK",supercars:"Supercars",tt:"Isle of Man TT",n24:"Nürburgring 24h",pikes:"Pikes Peak",goodwood:"Goodwood"};
@@ -238,7 +238,7 @@ function gate(){
   const gl=ok?lang():"en",T0=T[gl],nm=cc=>{try{return new Intl.DisplayNames([gl],{type:"region"}).of(cc)}catch(e){return cc}};
   const btn=([cc,lg])=>`<button data-c="${cc}" data-n="${esc((cc==="XX"?T0.other:nm(cc)).toLowerCase())}"><span>${cc==="XX"?esc(T0.other):esc(nm(cc))}</span><small>${LN[lg]}</small></button>`;
   const eu=C.filter(x=>x[0]!=="XX"&&!AMR.includes(x[0])&&!ASR.includes(x[0])).sort((a,b)=>nm(a[0]).localeCompare(nm(b[0]),gl));
-  $("glist").innerHTML=`<input id="gq" type="search" placeholder="${esc(T0.find)}" autocomplete="off"><h3>${esc(T0.rAm)}</h3><div class="gg">${C.filter(x=>AMR.includes(x[0])).map(btn).join("")}</div><h3>${esc(T0.rEu)}</h3><div class="gg">${eu.map(btn).join("")}</div><h3>${esc(T0.rAs)}</h3><div class="gg">${C.filter(x=>ASR.includes(x[0])).map(btn).join("")}</div><div class="gg">${btn(["XX","en"])}</div>`;
+  $("glist").innerHTML=`<input id="gq" type="search" placeholder="${esc(T0.find)}" autocomplete="off"><h3>${esc(T0.rAm)}</h3><div class="gg">${C.filter(x=>AMR.includes(x[0])).map(btn).join("")}</div><h3>${esc(T0.rEu)}</h3><div class="gg">${eu.map(btn).join("")}</div>${RG3.map(([k,cs])=>`<h3>${esc(T0[k])}</h3><div class="gg">${C.filter(x=>cs.includes(x[0])).map(btn).join("")}</div>`).join("")}<div class="gg">${btn(["XX","en"])}</div>`;
   $("gate").hidden=false;
 }
 function first(e){return e.ss[0][1]}

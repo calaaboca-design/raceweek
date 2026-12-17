@@ -62,3 +62,8 @@ from i18n_more import X as _X
 T.update(_X)
 _miss = {l: set(T["en"]) - set(T[l]) for l in T if set(T["en"]) - set(T[l])}
 assert not _miss, _miss
+
+_RG = {"en":("Asia","Oceania","Africa"),"pt":("Ásia","Oceania","África"),"es":("Asia","Oceanía","África"),"it":("Asia","Oceania","Africa"),
+ "fr":("Asie","Océanie","Afrique"),"de":("Asien","Ozeanien","Afrika"),"ja":("アジア","オセアニア","アフリカ"),"zh":("亚洲","大洋洲","非洲"),
+ "ru":("Азия","Океания","Африка"),"hi":("एशिया","ओशिनिया","अफ़्रीका")}
+for _l,(_a,_o,_f) in _RG.items(): T[_l].update(rAsia=_a,rOc=_o,rAf=_f)
