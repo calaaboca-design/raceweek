@@ -8,3 +8,4 @@ Live site: https://calaaboca-design.github.io/raceweek/
 - `src/` holds the data and the build script. Run `python3 src/build.py` and copy `src/index.html` to the root.
 
 Circuit outlines: [bacinger/f1-circuits](https://github.com/bacinger/f1-circuits) (MIT) and © OpenStreetMap contributors (ODbL).
+World map dots: [world-atlas](https://github.com/topojson/world-atlas) (ISC), from Natural Earth (public domain).

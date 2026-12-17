@@ -54,7 +54,7 @@ header .wrap{display:flex;align-items:center;gap:12px;justify-content:space-betw
 .pg input{width:18px;height:18px;accent-color:var(--red);margin:0}
 .pg i{width:10px;height:10px;border-radius:50%;flex:none}
 .pg small{margin-left:auto;color:var(--mute)}
-.pact{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.pact{display:flex;gap:8px;flex-wrap:wrap;position:sticky;top:var(--hh,60px);z-index:3;background:var(--panel);margin:-16px -16px 14px;padding:12px 16px;border-bottom:1px solid var(--line);border-radius:12px 12px 0 0}
 .pact button{background:#0b0b0c;border:1px solid var(--line);border-radius:8px;padding:8px 14px;min-height:44px;font-weight:600}
 .pact .go{background:var(--red);border-color:var(--red);color:#fff;margin-left:auto}
 .tabs{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px;margin-bottom:18px;gap:4px}
@@ -90,6 +90,12 @@ header .wrap{display:flex;align-items:center;gap:12px;justify-content:space-betw
 .ev.open .panel{display:grid}
 .map{background:#000;border:1px solid var(--line);border-radius:10px;padding:8px;align-self:start}
 .map svg{width:100%;height:auto;display:block}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2s ease-out infinite}
+@keyframes pulse{from{transform:scale(1);opacity:.9}to{transform:scale(3.4);opacity:0}}
+.wk{font:600 12px Barlow,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.yt{margin-top:6px}
+.yt h4 svg{vertical-align:-3px;margin-right:6px}
+.yt p{margin:0;color:var(--mute);font-size:12px}
 .map p{margin:4px 4px 0;color:var(--mute);font-size:13px}
 .ss{display:block;border:0;padding:0}
 .watch{margin-top:16px}
@@ -114,6 +120,7 @@ header .wrap{display:flex;align-items:center;gap:12px;justify-content:space-betw
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="wd" d="__WORLD__" fill="none" stroke="#6a6a74" stroke-width=".48" stroke-linecap="round" stroke-dasharray="0 1"/><radialGradient id="vg"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000"/></radialGradient></defs></svg>
 <div id="gate" hidden>
   <div class="gbox">
     <div class="brand">RACE<span>WEEK</span></div>
@@ -141,7 +148,7 @@ header .wrap{display:flex;align-items:center;gap:12px;justify-content:space-betw
     <button data-b="1" aria-pressed="false" id="fBig">Big races</button>
     <button data-h="1" aria-pressed="false" id="fHome">Only my country</button>
   </div>
-  <div class="picker" id="picker" hidden><div class="pgrid" id="pgrid"></div><div class="pact"><button id="pAll">All</button><button id="pNone">Clear</button><button class="go" id="pGo">Done</button></div></div>
+  <div class="picker" id="picker" hidden><div class="pact"><button id="pAll">All</button><button id="pNone">Clear</button><button class="go" id="pGo">Done</button></div><div class="pgrid" id="pgrid"></div></div>
   <div id="list"></div>
   <div id="wkv" hidden></div>
   <p class="note" id="note"></p>
@@ -152,6 +159,7 @@ header .wrap{display:flex;align-items:center;gap:12px;justify-content:space-betw
 const EV=__DATA__;
 const MAPS=__MAPS__;
 const W=__WATCH__;
+const YT=__YT__;
 const CHECKED="__CHECKED__";
 const T=__I18N__;
 const F=(s,o)=>s.replace(/\{(\w+)\}/g,(_,k)=>o[k]);
@@ -178,13 +186,23 @@ const fmt=(iso,o)=>new Date(iso).toLocaleString(loc(),o);
 const sname=(e,k)=>k[0]==="="?k.slice(1):(k==="feature"?L().feature:(["wec","imsa","classic"].includes(e.s)&&L().wec[k])||L().ss[k]||k);
 function mapSvg(e,big){
   const d=MAPS[e.m];
+  if(!d&&e.w){const Z=6,a=e.w,b=e.w2,cx=b?(a[0]+b[0])/2:a[0],cy=b?(a[1]+b[1])/2:a[1],P=q=>[200+(q[0]-cx)*Z,130+(q[1]-cy)*Z];
+    const [ax,ay]=P(a),pin=(x,y,lb)=>`<circle cx="${x}" cy="${y}" r="7" fill="none" stroke="#e10600" stroke-width="2" class="pulse"/><circle cx="${x}" cy="${y}" r="6" fill="#e10600" stroke="#fff" stroke-width="2.5"/><text x="${x+13}" y="${y+5}" fill="#fff" font-size="15" font-weight="600" font-family="Barlow,sans-serif" paint-order="stroke" stroke="#000" stroke-width="4">${esc(lb)}</text>`;
+    const cs=e.city.split("→").map(s=>s.trim());let r="";
+    if(b){const [bx,by]=P(b);r=`<path d="M${ax} ${ay}Q${(ax+bx)/2+40} ${(ay+by)/2} ${bx} ${by}" fill="none" stroke="#e10600" stroke-width="2.5" stroke-dasharray="6 6"/>`+pin(bx,by,cs[1])}
+    return `<svg viewBox="0 0 400 260" role="img" aria-label="${esc(e.c+", "+e.city)}"><g transform="translate(200 130) scale(${Z}) translate(${-cx} ${-cy})"><use href="#wd"/></g><rect width="400" height="260" fill="url(#vg)" opacity=".7"/>${r}${pin(ax,ay,cs[0])}<text x="14" y="26" fill="#a1a1aa" class="wk" paint-order="stroke" stroke="#000" stroke-width="4">${esc(L().kind[e.k]||"")}</text></svg><p>${esc(e.c)}</p>`}
   if(!d){const nf=e.nomap||e.s==="wrc"||e.s==="dakar";return `<svg viewBox="0 0 400 260" aria-hidden="true"><rect x="70" y="80" width="260" height="100" rx="50" fill="none" stroke="#2a2a2e" stroke-width="10" stroke-dasharray="18 12"/><text x="200" y="136" text-anchor="middle" fill="#a1a1aa" font-size="16" font-family="Barlow,sans-serif">${esc(nf?L().nofix:L().nomap)}</text></svg><p>${esc(e.c)}</p>`}
   return `<svg viewBox="0 0 400 260" role="img" aria-label="${esc(e.c)}"><path d="${d}" fill="none" stroke="#2a2a2e" stroke-width="${big?16:13}" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#e10600" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"${big?' class="race"':''}/>${big?'<circle r="8" fill="#e10600" stroke="#fff" stroke-width="3" class="dot"/>':''}</svg><p>${esc(e.c)}</p>`;
 }
-function watch(s){
-  const l=L(),k=lang(),list=(W[st.c]&&W[st.c][s])||W.XX[s]||[];
+function watch(e){
+  const s=e.s,l=L(),k=lang(),list=(W[st.c]&&W[st.c][s])||W.XX[s]||[];
   const tag={free:l.free,pay:l.pay,hl:l.hl,guide:l.guide};
-  return `<h4>${esc(l.watch)}${st.c==="XX"||!(W[st.c]&&W[st.c][s])?" · "+esc(l.check):""}</h4>`+list.map(([n,u,t])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}${t?` <small>${esc(tag[t])}</small>`:""}</a>`).join("");
+  return `<h4>${esc(l.watch)}${st.c==="XX"||!(W[st.c]&&W[st.c][s])?" · "+esc(l.check):""}</h4>`+list.map(([n,u,t])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}${t?` <small>${esc(tag[t])}</small>`:""}</a>`).join("")+ytRow(e);
+}
+function ytRow(e){
+  const l=L(),c=st.c,xs=(YT[e.s]||[]).filter(([n,u,only,not,ev])=>(!only||only.includes(c))&&!(not&&not.includes(c))&&(!ev||e.n.includes(ev)));
+  if(!xs.length)return "";
+  return `<div class="yt"><h4><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" rx="4" fill="#e10600"/><path d="M8 4l5 3-5 3z" fill="#fff"/></svg>${esc(l.yt)}</h4>`+xs.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} <small>${esc(l.free)}</small></a>`).join("")+`<p>${esc(l.ytx)}</p></div>`;
 }
 let anim=0;
 function animate(){
@@ -249,7 +267,7 @@ function render(){
 <div><span class="tag t-${e.s}">${SN[e.s]}</span> <h3>${esc(e.n)}</h3>
 <div class="meta"><span>${esc(e.city)}, ${esc(rn(e.cc))}</span>${e.r&&e.s!=="classic"&&e.s!=="dakar"?`<span>${l.rnd} ${e.r}</span>`:""}${e.sp&&e.s==="f1"?`<span class="chip">${l.sprint}</span>`:""}${e.dh?`<span class="chip">${l.dh}</span>`:""}${e.cl?`<span class="chip">${l.big1}</span>`:""}${e.len?`<span class="chip">${esc(e.len)}</span>`:""}${home?`<span class="chip home">${esc(l.homeChip)}</span>`:""}</div></div>
 <span class="arr">›</span></button>
-<div class="panel"><div class="map">${st.open[id]?mapSvg(e):""}</div><div><span class="chip${e.o?" home":""}">${esc(e.o?l.off:l.est)}</span><div class="ss">${e.ss.map(([k,t])=>`<div class="${k==="race"?"rc":""}"><span>${esc(sname(e,k))}</span><span>${esc(fmt(t,{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}))}${gcal(e,k,t)}</span></div>`).join("")}</div><div class="watch">${watch(e.s)}</div></div></div></div>`;
+<div class="panel"><div class="map">${st.open[id]?mapSvg(e):""}</div><div><span class="chip${e.o?" home":""}">${esc(e.o?l.off:l.est)}</span><div class="ss">${e.ss.map(([k,t])=>`<div class="${k==="race"?"rc":""}"><span>${esc(sname(e,k))}</span><span>${esc(fmt(t,{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}))}${gcal(e,k,t)}</span></div>`).join("")}</div><div class="watch">${watch(e)}</div></div></div></div>`;
   }
   $("list").innerHTML=html;
 }
@@ -262,7 +280,7 @@ function hero(){
   if(!best){$("hN").textContent="";return}
   const e=best.e;
   if(hero.e!==e||hero.l!==lang()){hero.e=e;hero.l=lang();$("hmap").innerHTML=mapSvg(e,1);animate()}
-  $("hWa").innerHTML=watch(e.s);
+  $("hWa").innerHTML=watch(e);
   $("hN").textContent=e.n;
   $("hW").innerHTML=`<span class="tag t-${e.s}">${SN[e.s]}</span> ${esc(e.c)} · ${esc(e.city)}, ${esc(rn(e.cc))}`;
   $("hS").innerHTML=`<strong>${esc(sname(e,best.k))}</strong> · ${esc(fmt(new Date(best.ms).toISOString(),{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}))}`;
@@ -295,6 +313,7 @@ $("list").addEventListener("click",ev=>{const b=ev.target.closest(".ev>button");
 if(!st.c||!C.some(x=>x[0]===st.c)){st.c=null;gate();st.c="XX"}
 hero();render();
 setInterval(tick,1000);
+const setHH=()=>document.documentElement.style.setProperty("--hh",document.querySelector("header").offsetHeight+"px");setHH();addEventListener("resize",setHH);
 }
 </script>
 </body>

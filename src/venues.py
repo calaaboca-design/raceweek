@@ -1,0 +1,39 @@
+"""Location (lat, lon) and kind for venues that have no circuit outline. Used by build.py for the location card."""
+LL = {
+"Chichester":(50.86,-0.76),"Colorado Springs":(38.84,-105.04),"Douglas":(54.15,-4.48),"Nuremberg":(49.43,11.12),
+"São Paulo":(-23.51,-46.64),"Sanya":(18.25,109.5),"Berlin":(52.47,13.40),"Tokyo":(35.62,139.78),"Detroit":(42.33,-83.05),
+"Long Beach":(33.76,-118.19),"Markham":(43.86,-79.34),"Arlington":(32.75,-97.09),"St. Petersburg":(27.77,-82.63),
+"Adelaide":(-34.93,138.62),"Afyonkarahisar":(38.76,30.54),"Almonte":(37.26,-6.52),"Arnhem":(51.98,5.91),
+"Bariloche":(-41.13,-71.31),"Darwin":(-12.46,130.84),"Foxhill":(51.52,-1.75),"Loket":(50.19,12.75),"Lommel":(51.23,5.31),
+"Montevarchi":(43.52,11.57),"Mérida":(38.92,-6.34),"Payerne":(46.82,6.94),"Pietramurata":(46.02,10.94),
+"Riola Sardo":(39.99,8.54),"Shanghai":(31.23,121.47),"St. Jean d'Angély":(45.95,-0.52),"Teutschenthal":(51.45,11.80),
+"Uddevalla":(58.35,11.94),"Ziyang":(30.13,104.63),"Águeda":(40.57,-8.45),"Ķegums":(56.74,24.72),"San Diego":(32.72,-117.16),
+"Bathurst":(-33.45,149.56),"Townsville":(-19.26,146.82),"Christchurch":(-43.53,172.64),"Gold Coast":(-28.0,153.43),
+"Anaheim":(33.80,-117.88),"Pittsburgh":(40.45,-80.0),"San Antonio":(29.42,-98.49),"Denver":(39.74,-105.02),
+"Foxborough":(42.09,-71.26),"Indianapolis":(39.76,-86.16),"Seattle":(47.60,-122.33),"Baltimore":(39.28,-76.62),
+"East Rutherford":(40.81,-74.07),"Tampa":(27.98,-82.50),"Salt Lake City":(40.76,-111.85),"Glendale":(33.53,-112.26),
+"Le Mans":(47.95,0.22),"Concepción":(-36.83,-73.05),"Encarnación":(-27.33,-55.87),"Jeddah":(21.54,39.17),
+"Jyväskylä":(62.24,25.75),"Knoxville":(35.96,-83.92),"Lamia":(38.90,22.43),"Las Palmas":(28.12,-15.43),
+"Monte Carlo":(43.74,7.42),"Naivasha":(-0.72,36.43),"Rijeka":(45.33,14.44),"Rome":(41.9,12.5),"Scotland":(56.5,-4.2),
+"Tartu":(58.38,26.72),"Toyota City":(35.08,137.16),"Umeå":(63.83,20.26),"Nürburg":(50.33,6.95),
+"Loulé":(37.14,-8.02),"Marrakech":(31.63,-7.99),
+}
+ROADS = {"Snaefell Mountain Course","Circuit de la Sarthe","Mount Panorama Circuit"}
+def kind(e):
+    s, c = e["s"], e["c"]
+    if s == "wrc": return "rally"
+    if s == "dakar": return "raid"
+    if s == "supercross": return "stadium"
+    if s == "mxgp": return "mx"
+    if c in ("Pikes Peak Highway", "Goodwood hill"): return "hill"
+    if c in ROADS: return "roads"
+    if c == "Ruapuna Raceway": return "circuit"
+    return "street"
+def attach(e):
+    """Add ll (and ll2 for a point-to-point route) and k to an event without a map. Returns False if the city is unknown."""
+    if "→" in e.get("city", ""):
+        a, b = [x.strip() for x in e["city"].split("→")]
+        e["ll"], e["ll2"] = LL[a], LL[b]
+    elif e.get("city") in LL: e["ll"] = LL[e["city"]]
+    else: return False
+    e["k"] = kind(e); return True

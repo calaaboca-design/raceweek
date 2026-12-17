@@ -29,3 +29,16 @@ T={
  series="Serien",allS="Alle {n} Serien",noneS="Keine ausgewählt",clr="Abwählen",done="Fertig",g1="Formelsport",g2="Motorrad",g3="Langstrecke, GT & Klassiker",g4="Tourenwagen & Stock Cars",g5="Rallye, Motocross & Offroad",feature="Hauptrennen",none2="Wähle mindestens eine Serie.",dh="Doppelrennen",big="Große Rennen",big1="Großes Rennen",guide="Offizieller TV-Guide",
  cal="Kalender",wk="Dieses Wochenende",wkT="Rennen vom {a} bis {b}",wkNone="Dieses Wochenende ist für deine Serien nichts geplant.",add="Zu Google Kalender hinzufügen",
  ss=dict(quali1="Qualifying 1",race1="Rennen 1",quali2="Qualifying 2",race2="Rennen 2",race3="Rennen 3",start="Rallye-Start",power="Power Stage",prologue="Prolog",stage1="Etappe 1",finish="Letzte Etappe",superpole="Superpole",spr="Superpole-Rennen",fp1="Training 1",fp2="Training 2",fp3="Training 3",prac="Training",sq="Sprint-Qualifying",sprint="Sprint",quali="Qualifying",race="Rennen",hyper="Hyperpole"),wec=dict(race="Rennstart"))}
+
+# Location card (venues with no circuit outline) and free YouTube streams
+_K = {
+ "en": (["Street circuit","Public-road circuit","Rally stages","Rally-raid route","Stadium track","Motocross track","Hill climb","Circuit"], "Free live on YouTube", "Free in many countries; some may be blocked where TV holds the rights."),
+ "pt": (["Circuito de rua","Circuito em estradas públicas","Especiais de rali","Rota de rali raid","Pista em estádio","Pista de motocross","Subida de montanha","Autódromo"], "Grátis ao vivo no YouTube", "Grátis em muitos países; alguns podem bloquear onde a TV tem os direitos."),
+ "es": (["Circuito urbano","Circuito en vías públicas","Tramos de rally","Ruta de rally raid","Pista en estadio","Pista de motocross","Subida de montaña","Autódromo"], "Gratis en directo en YouTube", "Gratis en muchos países; puede estar bloqueado donde la TV tiene los derechos."),
+ "it": (["Circuito cittadino","Circuito su strade pubbliche","Prove speciali","Percorso rally raid","Pista nello stadio","Pista di motocross","Cronoscalata","Autodromo"], "Gratis in diretta su YouTube", "Gratis in molti paesi; può essere bloccato dove la TV ha i diritti."),
+ "fr": (["Circuit urbain","Circuit sur routes ouvertes","Spéciales de rallye","Parcours de rallye-raid","Piste en stade","Piste de motocross","Course de côte","Circuit"], "Gratuit en direct sur YouTube", "Gratuit dans de nombreux pays ; peut être bloqué là où une TV a les droits."),
+ "de": (["Stadtkurs","Straßenkurs","Rallye-Wertungsprüfungen","Rallye-Raid-Route","Stadionstrecke","Motocross-Strecke","Bergrennen","Rennstrecke"], "Kostenlos live auf YouTube", "In vielen Ländern kostenlos; dort, wo ein TV-Sender die Rechte hat, evtl. gesperrt."),
+}
+for _l, (_k, _yt, _ytx) in _K.items():
+    T[_l]["kind"] = dict(zip(["street","roads","rally","raid","stadium","mx","hill","circuit"], _k))
+    T[_l]["yt"] = _yt; T[_l]["ytx"] = _ytx
