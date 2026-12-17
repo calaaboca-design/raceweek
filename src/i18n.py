@@ -51,3 +51,7 @@ _D = {"en":("Day","Testing"),"pt":("Dia","Testes"),"es":("Día","Test"),"it":("G
 for _l,(_d,_t) in _D.items():
     T[_l]["test"]=_t
     for _n in range(1,5): T[_l]["ss"][f"day{_n}"]=f"{_d} {_n}"
+
+_R = {"en":("Americas","Europe","Search your country"),"pt":("Américas","Europa","Procure seu país"),"es":("Américas","Europa","Busca tu país"),
+ "it":("Americhe","Europa","Cerca il tuo paese"),"fr":("Amériques","Europe","Cherchez votre pays"),"de":("Amerika","Europa","Land suchen")}
+for _l,(_a,_e,_f) in _R.items(): T[_l].update(rAm=_a,rEu=_e,find=_f)
