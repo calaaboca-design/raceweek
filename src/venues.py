@@ -18,6 +18,21 @@ LL = {
 "Tartu":(58.38,26.72),"Toyota City":(35.08,137.16),"Umeå":(63.83,20.26),"Nürburg":(50.33,6.95),
 "Loulé":(37.14,-8.02),"Marrakech":(31.63,-7.99),
 }
+# exact spots (stadiums, street circuits, road courses) so the zoomable map lands on the venue
+EXACT = {
+"Angel Stadium":(33.8003,-117.8827),"Snapdragon Stadium":(32.7831,-117.1192),"Alamodome":(29.4170,-98.4789),
+"Raymond James Stadium":(27.9759,-82.5033),"State Farm Stadium":(33.5276,-112.2626),"Ford Field":(42.3400,-83.0456),
+"AT&T Stadium":(32.7473,-97.0945),"Lucas Oil Stadium":(39.7601,-86.1639),"Lumen Field":(47.5952,-122.3316),
+"Gillette Stadium":(42.0909,-71.2643),"M&T Bank Stadium":(39.2780,-76.6227),"MetLife Stadium":(40.8128,-74.0742),
+"Acrisure Stadium":(40.4468,-80.0158),"Empower Field at Mile High":(39.7439,-105.0201),"Rice-Eccles Stadium":(40.7600,-111.8489),
+"Streets of Long Beach":(33.7650,-118.1890),"Streets of St. Petersburg":(27.7680,-82.6290),"Streets of Detroit":(42.3290,-83.0420),
+"Streets of Arlington":(32.7480,-97.0870),"Adelaide Street Circuit":(-34.9275,138.6170),"Surfers Paradise Street Circuit":(-28.0000,153.4290),
+"Reid Park Street Circuit":(-19.2700,146.8100),"Mount Panorama Circuit":(-33.4480,149.5560),"Ruapuna Raceway":(-43.5280,172.3810),
+"Circuit de la Sarthe":(47.9560,0.2070),"Snaefell Mountain Course":(54.1650,-4.4810),"Norisring":(49.4280,11.1230),
+"Tempelhof Airport Street Circuit":(52.4730,13.4030),"Anhembi Sambadrome Circuit":(-23.5150,-46.6380),
+"Naval Base Coronado Street Course":(32.6990,-117.2150),"Tokyo Street Circuit":(35.6300,139.7920),
+"Pikes Peak Highway":(38.8800,-105.0400),"Goodwood hill":(50.8960,-0.7470),
+}
 ROADS = {"Snaefell Mountain Course","Circuit de la Sarthe","Mount Panorama Circuit"}
 def kind(e):
     s, c = e["s"], e["c"]
@@ -34,6 +49,7 @@ def attach(e):
     if "→" in e.get("city", ""):
         a, b = [x.strip() for x in e["city"].split("→")]
         e["ll"], e["ll2"] = LL[a], LL[b]
+    elif e["c"] in EXACT: e["ll"] = EXACT[e["c"]]; e["x"] = 1
     elif e.get("city") in LL: e["ll"] = LL[e["city"]]
     else: return False
     e["k"] = kind(e); return True

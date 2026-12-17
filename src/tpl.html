@@ -96,6 +96,11 @@ header .wrap{display:flex;align-items:center;gap:12px;justify-content:space-betw
 .yt{margin-top:6px}
 .yt h4 svg{vertical-align:-3px;margin-right:6px}
 .yt p{margin:0;color:var(--mute);font-size:12px}
+.mf{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.zm,.zb{display:inline-flex;align-items:center;gap:6px;background:#0b0b0c;border:1px solid var(--line);border-radius:8px;padding:6px 10px;min-height:36px;font-weight:600;font-size:13px;color:#fff;text-decoration:none;cursor:pointer}
+.zm:hover,.zb:hover{border-color:var(--red)}
+.map .zm svg{width:14px;height:14px;flex:none}
+.map iframe{width:100%;aspect-ratio:400/260;border:0;border-radius:6px;display:block;background:#111}
 .map p{margin:4px 4px 0;color:var(--mute);font-size:13px}
 .ss{display:block;border:0;padding:0}
 .watch{margin-top:16px}
@@ -196,7 +201,7 @@ function mapSvg(e,big){
   let ins="";
   if(d){const ix=ax<150&&ay>160?264:8;ins=`<g transform="translate(${ix} 168)"><rect width="128" height="86" rx="8" fill="#0b0b0c" stroke="#2a2a2e"/><g transform="translate(4 3) scale(.3)"><path d="${d}" fill="none" stroke="#3a3a40" stroke-width="18" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#e10600" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"${big?' class="race"':""}/>${big?'<circle r="14" fill="#fff" class="dot"/>':""}</g></g>`}
   const kd=!d&&e.k?`<text x="14" y="24" fill="#a1a1aa" class="wk" paint-order="stroke" stroke="#000" stroke-width="4">${esc(L().kind[e.k]||"")}</text>`:"";
-  return `<svg viewBox="0 0 400 260" role="img" aria-label="${esc(e.c+", "+e.city)}"><g transform="translate(0 ${OY.toFixed(1)}) scale(${Z.toFixed(4)})"><use href="#wd"/></g>${r}${ins}${pin(ax,ay,cs[0])}${kd}</svg><p>${esc(e.c)}</p>`;
+  return `<svg viewBox="0 0 400 260" role="img" aria-label="${esc(e.c+", "+e.city)}"><g transform="translate(0 ${OY.toFixed(1)}) scale(${Z.toFixed(4)})"><use href="#wd"/></g>${r}${ins}${pin(ax,ay,cs[0])}${kd}</svg><div class="mf"><p>${esc(e.c)}</p>${e.ll?`<button class="zm" data-id="${e.id}"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 11l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>${esc(L().zm)}</button>`:""}</div>`;
 }
 function watch(e){
   const s=e.s,l=L(),k=lang(),list=(W[st.c]&&W[st.c][s])||W.XX[s]||[];
@@ -317,6 +322,10 @@ $("list").addEventListener("click",ev=>{const b=ev.target.closest(".ev>button");
 if(!st.c||!C.some(x=>x[0]===st.c)){st.c=null;gate();st.c="XX"}
 hero();render();
 setInterval(tick,1000);
+document.addEventListener("click",ev=>{const z=ev.target.closest(".zm,.zb");if(!z||z.classList.contains("zg"))return;const box=z.closest(".map"),e=EV.find(x=>x.id===z.dataset.id);if(!box||!e)return;
+  if(z.classList.contains("zb")){box.innerHTML=mapSvg(e,box.id==="hmap");if(box.id==="hmap")animate();return}
+  const [la,lo]=e.ll,s=e.x?0.012:0.15,k=s/Math.cos(la*Math.PI/180)*1.5,l=L();
+  box.innerHTML=`<iframe title="${esc(e.c)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.openstreetmap.org/export/embed.html?bbox=${lo-k},${la-s},${lo+k},${la+s}&layer=mapnik&marker=${la},${lo}"></iframe><div class="mf"><p>© OpenStreetMap</p><span style="display:flex;gap:6px"><a class="zb zg" target="_blank" rel="noopener" href="https://www.google.com/maps/@?api=1&map_action=map&center=${la},${lo}&zoom=${e.x?15:11}&basemap=satellite">${esc(l.gm)}</a><button class="zb" data-id="${e.id}">${esc(l.back)}</button></span></div>`});
 const setHH=()=>document.documentElement.style.setProperty("--hh",document.querySelector("header").offsetHeight+"px");setHH();addEventListener("resize",setHH);
 }
 </script>

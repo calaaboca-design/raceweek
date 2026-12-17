@@ -28,7 +28,8 @@ for e in ev:
     if e.get("m") not in MP:
         e.pop("m",None); e.pop("ll",None)
         if not venues.attach(e): print("no location for",e["s"],e["c"],e.get("city")); continue
-    e["w"]=wxy(e.pop("ll"))
+    e["w"]=wxy(e["ll"]); e["ll"]=[round(x,4) for x in e["ll"]]
+    if e.get("m") in MP: e["x"]=1
     if "ll2" in e: e["w2"]=wxy(e.pop("ll2"))
 seen={}
 for e in ev:

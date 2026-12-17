@@ -42,3 +42,7 @@ _K = {
 for _l, (_k, _yt, _ytx) in _K.items():
     T[_l]["kind"] = dict(zip(["street","roads","rally","raid","stadium","mx","hill","circuit"], _k))
     T[_l]["yt"] = _yt; T[_l]["ytx"] = _ytx
+
+_Z = {"en":("Explore the map","Back","Google Maps"),"pt":("Explorar o mapa","Voltar","Google Maps"),"es":("Explorar el mapa","Volver","Google Maps"),
+ "it":("Esplora la mappa","Indietro","Google Maps"),"fr":("Explorer la carte","Retour","Google Maps"),"de":("Karte erkunden","Zurück","Google Maps")}
+for _l,(_a,_b,_c) in _Z.items(): T[_l].update(zm=_a,back=_b,gm=_c)
