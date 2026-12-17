@@ -234,8 +234,8 @@ function gcal(e,k,t){const a=Date.parse(t),len=e.len==="24h"&&k==="race"?1440:(D
   const u="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(SN[e.s]+" · "+e.n+" · "+sname(e,k))+"&dates="+gd(a)+"/"+gd(a+len*6e4)+"&location="+encodeURIComponent(e.c+", "+e.city);
   return `<a class="gc" href="${esc(u)}" target="_blank" rel="noopener" title="${esc(L().add)}" aria-label="${esc(L().add)}"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2.5" y="4" width="15" height="13.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 8h15M6.5 2.5v3M13.5 2.5v3M10 10.5v5M7.5 13h5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></a>`}
 function gate(){
-  const ok=C.some(x=>x[0]===st.c);$("gT").textContent=ok?L().gT:T.en.gT+" · "+T.pt.gT+" · "+T.es.gT;$("gP").textContent=ok?L().gP:T.en.gP;
-  const gl=ok?lang():"en",T0=T[gl],nm=cc=>{try{return new Intl.DisplayNames([gl],{type:"region"}).of(cc)}catch(e){return cc}};
+  $("gT").textContent=T.en.gT;$("gP").textContent=T.en.gP;
+  const gl="en",T0=T[gl],nm=cc=>{try{return new Intl.DisplayNames([gl],{type:"region"}).of(cc)}catch(e){return cc}};
   const btn=([cc,lg])=>`<button data-c="${cc}" data-n="${esc((cc==="XX"?T0.other:nm(cc)).toLowerCase())}"><span>${cc==="XX"?esc(T0.other):esc(nm(cc))}</span><small>${LN[lg]}</small></button>`;
   const eu=C.filter(x=>x[0]!=="XX"&&!AMR.includes(x[0])&&!ASR.includes(x[0])).sort((a,b)=>nm(a[0]).localeCompare(nm(b[0]),gl));
   $("glist").innerHTML=`<input id="gq" type="search" placeholder="${esc(T0.find)}" autocomplete="off"><h3>${esc(T0.rAm)}</h3><div class="gg">${C.filter(x=>AMR.includes(x[0])).map(btn).join("")}</div><h3>${esc(T0.rEu)}</h3><div class="gg">${eu.map(btn).join("")}</div>${RG3.map(([k,cs])=>`<h3>${esc(T0[k])}</h3><div class="gg">${C.filter(x=>cs.includes(x[0])).map(btn).join("")}</div>`).join("")}<div class="gg">${btn(["XX","en"])}</div>`;
