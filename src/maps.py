@@ -25,7 +25,7 @@ M={"Bahrain International Circuit":"bh-2002","Jeddah Corniche Circuit":"sa-2021"
 "Autódromo Oscar y Juan Gálvez":"ar-1952","Mugello":"it-1914","Circuit de Barcelona-Catalunya":"es-1991",
 "Sepang International Circuit":"my-1999","Autodromo Enzo e Dino Ferrari":"it-1953","Watkins Glen International":"us-1956","Indianapolis Motor Speedway":"us-1909","Circuit de Nevers Magny-Cours":"fr-1960","Autódromo do Estoril":"pt-1972","Circuit Zandvoort":"nl-1948","Hockenheimring":"de-1932","Circuit Paul Ricard":"fr-1969","Nürburgring":"de-1927"}
 
-def loop(ls):
+def loop(ls,mode="area"):
     """Longest closed loop through the OSM ways (so the outline is one continuous lap and the moving dot never jumps).
     Returns a list of [lon,lat] points, or None if the ways form no loop."""
     key=lambda p:(round(p[0],6),round(p[1],6))
@@ -85,7 +85,7 @@ def loop(ls):
         for i,nx in adj.get(node,[]):
             if i in used: continue
             if nx==start and len(path)>=1:
-                p=path+[(i,nx)]; a=area(p)
+                p=path+[(i,nx)]; a=area(p) if mode=="area" else tot+L[i]
                 if a>best[0]: best[0]=a; best[1]=p
                 continue
             if nx in seen: continue
@@ -105,9 +105,9 @@ def loop(ls):
     return pts
 
 MB={}
-def opath(fn,f=None):
+def opath(fn,f=None,mode="area",forced=None):
     ways=json.load(open(fn))
-    lp=loop(ways)
+    lp=forced or loop(ways,mode)
     allp=[p for l in ways for p in l]
     lat0=sum(p[1] for p in allp)/len(allp); k=math.cos(math.radians(lat0))
     xs=[p[0]*k for p in allp]; ys=[-p[1] for p in allp]
@@ -135,18 +135,23 @@ def opath(fn,f=None):
     return draw([lp])
 def center(f):
     if f.startswith("osm:"):
-        allp=[p for l in json.load(open("osm/"+f[4:]+".json")) for p in l]
+        allp=[p for l in json.load(open("osm/"+f[4:].split("|")[0]+".json")) for p in l]
     else:
         g=json.load(open(base+f+".geojson"))["features"][0]["geometry"]; cs=g["coordinates"]
         allp=cs[0] if g["type"]=="Polygon" else [p for l in cs for p in l] if g["type"]=="MultiLineString" else cs
     return [round(sum(p[1] for p in allp)/len(allp),3),round(sum(p[0] for p in allp)/len(allp),3)]
 ev=json.load(open("data.json")); maps={}; LLc={}
+ROAD={("Daytona International Speedway","imsa"),("Daytona International Speedway","motoamerica")}
 for e in ev:
     f=M.get(e["c"])
     of="osm/"+e["c"]+".json"
     if not f and os.path.exists(of):
         f="osm:"+e["c"]
-        if f not in maps: maps[f]=opath(of,f)
+        # road-course layouts at oval venues (longest lap instead of the outer oval)
+        road=(e["c"],e["s"]) in ROAD
+        if road: f+="|road"
+        rf="osm/"+e["c"]+"|road.json"
+        if f not in maps: maps[f]=opath(of,f,"length" if road else "area",json.load(open(rf)) if road and os.path.exists(rf) else None)
         e["m"]=f; e["ll"]=LLc.setdefault(f,center(f)); continue
     if f:
         if f not in maps: maps[f]=path(f)
