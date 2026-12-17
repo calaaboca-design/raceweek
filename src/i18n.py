@@ -55,3 +55,10 @@ for _l,(_d,_t) in _D.items():
 _R = {"en":("Americas","Europe","Search your country"),"pt":("Américas","Europa","Procure seu país"),"es":("Américas","Europa","Busca tu país"),
  "it":("Americhe","Europa","Cerca il tuo paese"),"fr":("Amériques","Europe","Cherchez votre pays"),"de":("Amerika","Europa","Land suchen")}
 for _l,(_a,_e,_f) in _R.items(): T[_l].update(rAm=_a,rEu=_e,find=_f)
+
+_AS = {"en":"Asia, Oceania & Africa","pt":"Ásia, Oceania e África","es":"Asia, Oceanía y África","it":"Asia, Oceania e Africa","fr":"Asie, Océanie et Afrique","de":"Asien, Ozeanien & Afrika"}
+for _l,_v in _AS.items(): T[_l]["rAs"]=_v
+from i18n_more import X as _X
+T.update(_X)
+_miss = {l: set(T["en"]) - set(T[l]) for l in T if set(T["en"]) - set(T[l])}
+assert not _miss, _miss
