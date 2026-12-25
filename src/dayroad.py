@@ -1,6 +1,6 @@
 # Builds osm/Daytona International Speedway|road.json (IMSA road course) from an OSM extract saved at /tmp/day.xml
 # fetch: curl -A race-calendar-builder/1.0 -o /tmp/day.xml "https://api.openstreetmap.org/api/0.6/map?bbox=-81.085,29.172,-81.056,29.198"
-import xml.etree.ElementTree as ET, json, math
+import xml.etree.ElementTree as ET, json, math, os
 r=ET.parse('/tmp/day.xml').getroot()
 nodes={n.get('id'):(float(n.get('lon')),float(n.get('lat'))) for n in r.iter('node')}
 ban=('Pit Lane','Road Course Pit Lane','Daytona Flat Track','2021 NASCAR chicane','Dogleg','West Horseshoe')
@@ -41,4 +41,4 @@ dfs(start,set(),[],0,{start})
 pts=[]
 for c in best[1]: pts+= [nodes[x] for x in (c if not pts else c[1:])]
 print(len(pts),best[0]*111)
-json.dump(pts,open('/home/user/site/osm/Daytona International Speedway|road.json','w'))
+json.dump(pts,open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'osm','Daytona International Speedway|road.json'),'w'))

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Motorsport calendar</title>
-<meta name="claude:search" content="A motorsport race calendar for the 2027 season of the world's main racing series. Visitors pick their country, then see every race weekend and session in their own local time, across Formula 1, F2, F3, Super Formula, GT World Challenge, BTCC, MotoAmerica, Supercross, MXGP, MotoGP, Moto2, Moto3, WEC, Super GT, DTM, Formula E, IndyCar, NASCAR, IMSA, WRC, Dakar, WorldSBK, Supercars and classics like the Isle of Man TT, with a countdown to the next session, a drawn map of each circuit, where to watch it on TV or streaming, and home races highlighted. Black and red design with filters per series, in English, Portuguese, Spanish, Italian, French and German, with a this-weekend view and add-to-calendar links.">
+<meta name="claude:search" content="A motorsport race calendar for the 2027 season across 27 series: Formula 1, F2, F3, Formula E, IndyCar, Super Formula, MotoGP, Moto2, Moto3, WorldSBK, MotoAmerica, the Isle of Man TT, WEC, IMSA, GT World Challenge, the Nürburgring 24 Hours, Pikes Peak, Goodwood, NASCAR, Supercars, DTM, Super GT, BTCC, WRC, Dakar, MXGP and Supercross. Visitors pick their country, then see every race weekend and session in their own local time, with a countdown to the next session, a map of each circuit, where to watch it on TV or streaming, and home races highlighted. Black and red design in 10 languages, with a this-weekend view and add-to-calendar links.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -110,6 +110,7 @@ header .wrap{display:flex;align-items:center;gap:12px;justify-content:space-betw
 .watch a small{color:var(--mute);font-weight:500;font-size:13px}
 .hwatch{margin-top:14px}
 .note{color:var(--mute);font-size:14px;border-top:1px solid var(--line);margin-top:30px;padding-top:16px}
+.ver{color:var(--mute);font-size:12px;opacity:.7;margin-top:6px}
 .empty{color:var(--mute);padding:30px 0}
 #gate{position:fixed;inset:0;z-index:20;background:radial-gradient(circle at 70% 20%,#3a0000,#0b0b0c 60%);display:flex;align-items:center;justify-content:center;padding:24px}
 #gate[hidden]{display:none}
@@ -162,6 +163,7 @@ header .wrap{display:flex;align-items:center;gap:12px;justify-content:space-betw
   <div id="list"></div>
   <div id="wkv" hidden></div>
   <p class="note" id="note"></p>
+  <p class="ver">RACEWEEK · __VER__</p>
   <p class="note" style="border:0;margin-top:0;padding-top:0">Circuit maps: <a href="https://www.openstreetmap.org/copyright" style="color:inherit">© OpenStreetMap contributors</a> and <a href="https://github.com/bacinger/f1-circuits" style="color:inherit">bacinger/f1-circuits</a>.</p>
 </div></main>
 <script>

@@ -1,4 +1,14 @@
+"""Fetch circuit outlines from OpenStreetMap into osm/<venue>.json.
+Usage: python3 src/osmfetch.py [venue name ...]   (no names = every venue in C that has no file yet)
+Existing files are never overwritten: delete a file first to fetch it again.
+The Nürburgring Nordschleife is too big for one OSM request, so it is fetched as six tiles and merged
+(a single request returned only about half the lap). Host: api.openstreetmap.org (overpass-api.de keeps dropping)."""
 import json,math,subprocess,sys,time,xml.etree.ElementTree as ET,os
+HERE=os.path.dirname(os.path.abspath(__file__))
+def get(lo0,la0,lo1,la1):
+    url=f"https://api.openstreetmap.org/api/0.6/map?bbox={lo0:.5f},{la0:.5f},{lo1:.5f},{la1:.5f}"
+    r=subprocess.run(["curl","-sS","-m","120","-A","race-calendar-builder/1.0","-o","/tmp/osm.xml","-w","%{http_code}",url],capture_output=True,text=True)
+    return (ET.parse("/tmp/osm.xml").getroot() if r.stdout=="200" else None), r
 C={"Autodrom Most":(50.5194,13.6072),"Automotodrom Brno":(49.2033,16.4444),"Autopolis":(33.0369,130.9969),"Autódromo de Goiânia":(-16.7196,-49.1934),
 "Barber Motorsports Park":(33.5317,-86.6194),"Brands Hatch":(51.3569,0.2631),"Bristol Motor Speedway":(36.5157,-82.2570),"Bugatti Circuit":(47.9563,0.2075),
 "Canadian Tire Motorsport Park":(44.0481,-78.6756),"Chang International Circuit":(14.9581,103.0844),"Charlotte Motor Speedway":(35.3520,-80.6828),
@@ -21,20 +31,35 @@ C={"Autodrom Most":(50.5194,13.6072),"Automotodrom Brno":(49.2033,16.4444),"Auto
 only=sys.argv[1:]
 for name,(la,lo) in C.items():
     if only and name not in only: continue
-    fn=f"/home/user/site/osm/{name}.json"
+    fn=os.path.join(HERE,"osm",f"{name}.json")
     if os.path.exists(fn): continue
-    d=0.07 if "Nordschleife" in name else 0.018
-    for attempt in range(3):
-        dl=d/math.cos(math.radians(la))
-        url=f"https://api.openstreetmap.org/api/0.6/map?bbox={lo-dl:.5f},{la-d:.5f},{lo+dl:.5f},{la+d:.5f}"
-        r=subprocess.run(["curl","-sS","-m","120","-A","race-calendar-builder/1.0","-o","/tmp/osm.xml","-w","%{http_code}",url],capture_output=True,text=True)
-        if r.stdout=="200": break
-        d*=0.6
-    if r.stdout!="200": print(name,"HTTP",r.stdout,r.stderr[:80]); continue
-    root=ET.parse("/tmp/osm.xml").getroot()
-    nodes={n.get("id"):(float(n.get("lon")),float(n.get("lat"))) for n in root.iter("node")}
+    roots=[]
+    if "Nordschleife" in name:
+        # 3 x 2 tiles covering the whole loop (about 0.14 x 0.14 degrees)
+        d=0.07; dl=d/math.cos(math.radians(la)); ok=True
+        for i in range(3):
+            for j in range(2):
+                x0=lo-dl+i*(2*dl/3); y0=la-d+j*d
+                root,r=get(x0,y0,x0+2*dl/3,y0+d)
+                if root is None: print(name,"tile",i,j,"HTTP",r.stdout,r.stderr[:80]); ok=False; break
+                roots.append(root); time.sleep(1)
+            if not ok: break
+        if not ok: continue
+    else:
+        d=0.018
+        for attempt in range(3):
+            dl=d/math.cos(math.radians(la))
+            root,r=get(lo-dl,la-d,lo+dl,la+d)
+            if root is not None: break
+            d*=0.6
+        if root is None: print(name,"HTTP",r.stdout,r.stderr[:80]); continue
+        roots=[root]
+    nodes={n.get("id"):(float(n.get("lon")),float(n.get("lat"))) for root in roots for n in root.iter("node")}
+    wmap={}
+    for root in roots:
+        for w in root.iter("way"): wmap[w.get("id")]=w
     ways=[]
-    for w in root.iter("way"):
+    for w in wmap.values():
         t={x.get("k"):x.get("v") for x in w.iter("tag")}
         if t.get("highway")!="raceway" or t.get("area")=="yes": continue
         nm=(t.get("name","")+" "+t.get("sport","")+" "+t.get("raceway","")+" "+t.get("description","")).lower()

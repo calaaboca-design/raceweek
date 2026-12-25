@@ -1,5 +1,5 @@
 import json,math,glob,os
-base="/home/user/bacinger/f1-circuits/circuits/"
+base=os.path.join(os.path.dirname(os.path.abspath(__file__)),"circuits")+"/"  # outlines copied from bacinger/f1-circuits (MIT, see circuits/LICENSE.md)
 def path(fn):
     g=json.load(open(base+fn+".geojson"))
     geom=g["features"][0]["geometry"]
