@@ -254,6 +254,31 @@ function dur(e){const s=e.len||"";let m;if(m=s.match(/^(\d+)h(\d+)?$/))return (+
 function endMs(e){return Date.parse(last(e))+dur(e)}
 // an event leaves the calendar as soon as it ends and moves to the results tab
 function gone(e,now){return endMs(e)<now}
+function rtable(e,k,rows){const l=L(),g=rows.some(x=>x[3]);return `<h4>${esc(sname(e,k))}</h4><table><thead><tr><th>${esc(l.pos)}</th><th>${esc(l.who)}</th><th>${esc(l.team)}</th>${g?`<th>${esc(l.gap)}</th>`:""}</tr></thead><tbody>${rows.map(x=>`<tr><td>${esc(x[0])}</td><td>${esc(x[1])}</td><td>${esc(x[2]||"")}</td>${g?`<td>${esc(x[3]||"")}</td>`:""}</tr>`).join("")}</tbody></table>`}
+function rlook(e){return `<p class="look"><a href="https://www.google.com/search?q=${encodeURIComponent(SF[e.s]+" "+e.n+" "+last(e).slice(0,4)+" results")}" target="_blank" rel="noopener">${esc(L().resLook)}</a></p>`}
+// Formula 1: results come straight from the free Jolpica F1 API when the visitor opens a finished race
+const F1C={};
+async function f1load(e,panel){
+  if(F1C[e.id]){panel.innerHTML=F1C[e.id];return}
+  panel.innerHTML=`<p class="src">${esc(L().resLoad)}</p>`;
+  const y=last(e).slice(0,4),base=`https://api.jolpi.ca/ergast/f1/${y}/${e.r}/`,parts=[];
+  const jobs=(e.sp?[["sprint","sprint.json","SprintResults"]]:[]).concat([["race","results.json","Results"]]);
+  for(const [k,f,key] of jobs){
+    try{
+      const r=await fetch(base+f);if(!r.ok)continue;
+      const race=(((await r.json()).MRData||{}).RaceTable||{}).Races?.[0];
+      // only trust it if the race date matches this event (within 4 days), in case round numbers ever differ
+      if(!race||!race[key]||Math.abs(Date.parse(race.date)-Date.parse(last(e).slice(0,10)))>4*864e5)continue;
+      const lead=+race[key][0].laps;
+      // finishers on the lead lap show the time or gap; lapped cars show how many laps down; the rest show their status
+      parts.push(rtable(e,k,race[key].map(x=>{const down=lead-(+x.laps),fin=x.status==="Finished"||/^\+\d+ Laps?$|^Lapped$/.test(x.status);
+        return [x.positionText,x.Driver.givenName+" "+x.Driver.familyName,x.Constructor.name,fin&&down>0?F(down===1?L().lap1:L().lapN,{n:down}):(x.Time&&x.Time.time)||x.status]})));
+    }catch(err){}
+  }
+  const html=parts.length?parts.join("")+`<p class="src">${esc(L().resSrc)}: <a href="https://github.com/jolpica/jolpica-f1" target="_blank" rel="noopener">Jolpica F1</a></p>`:rlook(e);
+  if(parts.length)F1C[e.id]=html;
+  panel.innerHTML=html;
+}
 // finished events, newest first, with the results recorded in results.json (filled by the weekly update)
 function results(){
   const l=L(),now=Date.now();
@@ -262,9 +287,10 @@ function results(){
   $("rsv").innerHTML=ev.map(e=>{
     const id=e.id,r=RES[id],home=e.cc===st.c,op=!!st.ropen[id];
     const d1=fmt(first(e),{day:"numeric"}),d2=fmt(last(e),{day:"numeric"}),mon=fmt(last(e),{month:"short"});
-    const tbl=r?Object.entries(r.races||{}).map(([k,rows])=>{const g=rows.some(x=>x[3]);return `<h4>${esc(sname(e,k))}</h4><table><thead><tr><th>${esc(l.pos)}</th><th>${esc(l.who)}</th><th>${esc(l.team)}</th>${g?`<th>${esc(l.gap)}</th>`:""}</tr></thead><tbody>${rows.map(x=>`<tr><td>${esc(x[0])}</td><td>${esc(x[1])}</td><td>${esc(x[2]||"")}</td>${g?`<td>${esc(x[3]||"")}</td>`:""}</tr>`).join("")}</tbody></table>`}).join("")+(r.src?`<p class="src">${esc(l.resSrc)}: <a href="${esc(r.src)}" target="_blank" rel="noopener">${esc(new URL(r.src).hostname.replace(/^www\./,""))}</a></p>`:"")
-      :`<p class="look"><a href="https://www.google.com/search?q=${encodeURIComponent(SF[e.s]+" "+e.n+" "+last(e).slice(0,4)+" results")}" target="_blank" rel="noopener">${esc(l.resLook)}</a></p>`;
-    return `<div class="ev res${home?" home":""}${op?" open":""}" data-id="${id}"><button aria-expanded="${op}"><div class="date">${d1===d2?esc(d2):esc(d1)+"–"+esc(d2)}<small>${esc(mon)}</small></div><div><span class="tag t-${e.s}">${SN[e.s]}</span> <h3>${esc(e.n)}</h3><div class="meta"><span>${esc(e.city)}, ${esc(rn(e.cc))}</span>${r?`<span class="chip home">${esc(l.resOk)}</span>`:""}</div></div><span class="arr">›</span></button><div class="panel">${tbl}</div></div>`}).join("");
+    const live=!r&&e.s==="f1"&&e.r>0;
+    const tbl=r?Object.entries(r.races||{}).map(([k,rows])=>rtable(e,k,rows)).join("")+(r.src?`<p class="src">${esc(l.resSrc)}: <a href="${esc(r.src)}" target="_blank" rel="noopener">${esc(new URL(r.src).hostname.replace(/^www\./,""))}</a></p>`:"")
+      :live?(F1C[id]||""):rlook(e);
+    return `<div class="ev res${home?" home":""}${op?" open":""}"${live?' data-f1="1"':""} data-id="${id}"><button aria-expanded="${op}"><div class="date">${d1===d2?esc(d2):esc(d1)+"–"+esc(d2)}<small>${esc(mon)}</small></div><div><span class="tag t-${e.s}">${SN[e.s]}</span> <h3>${esc(e.n)}</h3><div class="meta"><span>${esc(e.city)}, ${esc(rn(e.cc))}</span>${r?`<span class="chip home">${esc(l.resOk)}</span>`:""}</div></div><span class="arr">›</span></button><div class="panel">${tbl}</div></div>`}).join("");  $("rsv").querySelectorAll(".ev.open[data-f1]").forEach(p=>{const pn=p.querySelector(".panel");if(!pn.innerHTML)f1load(EV.find(x=>x.id===p.dataset.id),pn)});
 }
 function weekend(){
   const l=L(),now=new Date(),wd=now.getDay(),fri=new Date(now);fri.setHours(0,0,0,0);
@@ -345,7 +371,7 @@ $("bar").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b
   if(b.dataset.h){st.h=!st.h;b.setAttribute("aria-pressed",st.h)}
   hero();render()});
 document.querySelector(".tabs").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;location.hash=b.dataset.v==="wk"?"weekend":b.dataset.v==="res"?"results":"";render()});
-$("rsv").addEventListener("click",ev=>{const b=ev.target.closest(".ev>button");if(!b)return;const p=b.parentNode,o=p.classList.toggle("open");st.ropen[p.dataset.id]=o;b.setAttribute("aria-expanded",o)});
+$("rsv").addEventListener("click",ev=>{const b=ev.target.closest(".ev>button");if(!b)return;const p=b.parentNode,o=p.classList.toggle("open");st.ropen[p.dataset.id]=o;b.setAttribute("aria-expanded",o);if(o&&p.dataset.f1){const pn=p.querySelector(".panel");if(!pn.innerHTML)f1load(EV.find(x=>x.id===p.dataset.id),pn)}});
 addEventListener("hashchange",render);
 $("picker").addEventListener("change",ev=>{const i=ev.target;if(!i.value)return;st.sel=i.checked?[...new Set([...st.sel,i.value])]:st.sel.filter(s=>s!==i.value);saveSel();hero();render()});
 $("picker").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;
