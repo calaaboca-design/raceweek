@@ -163,7 +163,7 @@ header .wrap{display:flex;align-items:center;gap:12px;justify-content:space-betw
   <div id="list"></div>
   <div id="wkv" hidden></div>
   <p class="note" id="note"></p>
-  <p class="ver">RACEWEEK · ab91e5d</p>
+  <p class="ver">RACEWEEK · 57b61cf</p>
   <p class="note" style="border:0;margin-top:0;padding-top:0">Circuit maps: <a href="https://www.openstreetmap.org/copyright" style="color:inherit">© OpenStreetMap contributors</a> and <a href="https://github.com/bacinger/f1-circuits" style="color:inherit">bacinger/f1-circuits</a>.</p>
 </div></main>
 <script>
@@ -246,6 +246,11 @@ function gate(){
 }
 function first(e){return e.ss[0][1]}
 function last(e){return e.ss[e.ss.length-1][1]}
+// when an event is over: start of its last session plus its length (24h, 12h, 2h40, 100 min, 1812 km), 2 hours if unknown
+function dur(e){const s=e.len||"";let m;if(m=s.match(/^(\d+)h(\d+)?$/))return (+m[1]+(+m[2]||0)/60)*36e5;if(m=s.match(/^(\d+) ?min$/))return +m[1]*6e4;if(/km$/.test(s))return 10*36e5;return 2*36e5}
+function endMs(e){return Date.parse(last(e))+dur(e)}
+// finished events leave the calendar 2 hours after they end; until then they are shown faded
+function gone(e,now){return endMs(e)+2*36e5<now}
 function weekend(){
   const l=L(),now=new Date(),wd=now.getDay(),fri=new Date(now);fri.setHours(0,0,0,0);
   fri.setDate(fri.getDate()+(wd>=5||wd===0?-((wd+2)%7):5-wd));
@@ -269,19 +274,19 @@ function render(){
   $("cbtn").textContent=st.c==="XX"?l.other:rn(st.c);
   $("sT").textContent=l.series;
   $("sS").textContent=st.sel.length===ALL.length?F(l.allS,{n:ALL.length}):st.sel.length?st.sel.map(s=>SN[s]).join(", "):l.noneS;
-  const cnt={};for(const e of EV)cnt[e.s]=(cnt[e.s]||0)+1;
+  const now=Date.now();
+  const cnt={};for(const e of EV)if(!gone(e,now))cnt[e.s]=(cnt[e.s]||0)+1;
   $("pgrid").innerHTML=GR.map(([g,ss])=>`<div class="pg"><h4>${esc(l[g])}<button data-g="${g}">${ss.every(on)?esc(l.clr):esc(l.all)}</button></h4>${ss.map(s=>`<label><input type="checkbox" value="${s}"${on(s)?" checked":""}><i class="t-${s}"></i>${esc(SF[s])}<small>${cnt[s]||0}</small></label>`).join("")}</div>`).join("");
   $("pAll").textContent=l.all;$("pNone").textContent=l.clr;$("pGo").textContent=l.done;$("fBig").textContent=l.big;$("fHome").textContent=l.home;$("hK").textContent=l.next;
   $("fHome").hidden=st.c==="XX";
   $("note").textContent=F(l.note,{z:tz})+" "+l.chk+" "+new Date(CHECKED+"T12:00Z").toLocaleDateString(loc(),{day:"numeric",month:"long",year:"numeric"})+".";
-  const now=Date.now();
-  let ev=EV.filter(e=>on(e.s)&&(!st.h||e.cc===st.c)&&(!st.b||e.cl));
+  let ev=EV.filter(e=>!gone(e,now)&&on(e.s)&&(!st.h||e.cc===st.c)&&(!st.b||e.cl));
   if(!ev.length){$("list").innerHTML=`<p class="empty">${esc(st.sel.length?l.none:l.none2)}</p>`;return}
   let html="",mo="";
   for(const e of ev){
     const m=fmt(last(e),{month:"long",year:"numeric"});
     if(m!==mo){html+=`<h2 class="month">${esc(m.charAt(0).toUpperCase()+m.slice(1))}</h2>`;mo=m}
-    const id=e.id,home=e.cc===st.c,past=Date.parse(last(e))+4*36e5<now;
+    const id=e.id,home=e.cc===st.c,past=endMs(e)<now;
     const d1=fmt(first(e),{day:"numeric"}),d2=fmt(last(e),{day:"numeric"}),m1=fmt(first(e),{month:"short"}),m2=fmt(last(e),{month:"short"}),mon=m1===m2?m2:m1+"–"+m2;
     html+=`<div class="ev${home?" home":""}${past?" past":""}${st.open[id]?" open":""}" data-id="${id}">
 <button aria-expanded="${!!st.open[id]}"><div class="date">${d1===d2?esc(d2):esc(d1)+"–"+esc(d2)}<small>${esc(mon)}</small></div>
