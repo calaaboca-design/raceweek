@@ -15,6 +15,7 @@ Automatic checks only catch broken data. Eduardo finds problems by looking at th
 - [ ] Series picker: All, Clear and Done stay on top while scrolling; no sideways scroll bar anywhere.
 - [ ] Calendar and This weekend tabs both work; try a date in the middle of a long event (Dakar, Le Mans, Nürburgring 24h).
 - [ ] Where to watch shows for the chosen country.
+- [ ] A finished event leaves the calendar when it ends and shows in Results; an event with recorded results opens to the full classification.
 - [ ] Footer shows `RACEWEEK · <version>` matching the build.
 
 ## 3. When circuit maps change

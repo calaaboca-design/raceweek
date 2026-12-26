@@ -1,6 +1,6 @@
 # RACEWEEK
 
-A motorsport calendar for the 2027 season: 27 series, 60 countries, 10 languages, session times in the visitor's local time, circuit maps, where to watch, and a this-weekend view.
+A motorsport calendar for the 2027 season: 27 series, 60 countries, 10 languages, session times in the visitor's local time, circuit maps, where to watch, a this-weekend view and results of finished races.
 
 Live site: https://calaaboca-design.github.io/raceweek/ (GitHub Pages, from `main`, root folder)
 
@@ -23,6 +23,7 @@ Live site: https://calaaboca-design.github.io/raceweek/ (GitHub Pages, from `mai
 | `venues.py`, `worlddots.py`, `world.json`, `vendor/` | Venues with no outline and the dotted world map |
 | `i18n.py`, `i18n_more.py` | Interface text in 10 languages |
 | `tpl.html` | Page layout, style and behaviour |
+| `results.json` | Results of finished events (key = event id), shown in the Results tab |
 | `meta.json` | Date of the last check of the calendars |
 
 ## Credits

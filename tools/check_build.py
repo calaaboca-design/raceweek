@@ -8,7 +8,7 @@ def need(cond,msg):
     if not cond: bad.append(msg)
 need('<meta name="description"' in h,"page description meta missing")
 need('claude:search' not in h,"claude:search meta still in the published page")
-for ph in ("__DATA__","__MAPS__","__MAPSBG__","__WATCH__","__CHECKED__","__YT__","__WORLD__","__WH__","__I18N__","__VER__"):
+for ph in ("__DATA__","__MAPS__","__MAPSBG__","__WATCH__","__CHECKED__","__YT__","__WORLD__","__WH__","__I18N__","__VER__","__RES__"):
     need(ph not in h,f"placeholder {ph} was not filled")
 m=re.search(r"RACEWEEK · ([0-9a-f]{7})",h); need(m,"version in footer missing")
 line=next(l for l in h.split("\n") if l.startswith("const EV="))

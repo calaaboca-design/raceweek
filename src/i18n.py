@@ -67,3 +67,17 @@ _RG = {"en":("Asia","Oceania","Africa"),"pt":("Ásia","Oceania","África"),"es":
  "fr":("Asie","Océanie","Afrique"),"de":("Asien","Ozeanien","Afrika"),"ja":("アジア","オセアニア","アフリカ"),"zh":("亚洲","大洋洲","非洲"),
  "ru":("Азия","Океания","Африка"),"hi":("एशिया","ओशिनिया","अफ़्रीका")}
 for _l,(_a,_o,_f) in _RG.items(): T[_l].update(rAsia=_a,rOc=_o,rAf=_f)
+# results tab (finished races and their classification)
+_RES = {
+"en":dict(res="Results",resNone="No race has finished yet. Finished races and their results show up here.",resSrc="Source",resLook="See the result",resOk="Result",pos="Pos",who="Driver",team="Team",gap="Time"),
+"pt":dict(res="Resultados",resNone="Nenhuma corrida terminou ainda. As corridas encerradas e os resultados aparecem aqui.",resSrc="Fonte",resLook="Ver o resultado",resOk="Resultado",pos="Pos.",who="Piloto",team="Equipe",gap="Tempo"),
+"es":dict(res="Resultados",resNone="Todavía no terminó ninguna carrera. Las carreras terminadas y sus resultados aparecen aquí.",resSrc="Fuente",resLook="Ver el resultado",resOk="Resultado",pos="Pos.",who="Piloto",team="Equipo",gap="Tiempo"),
+"it":dict(res="Risultati",resNone="Nessuna gara è ancora finita. Le gare concluse e i risultati compaiono qui.",resSrc="Fonte",resLook="Vedi il risultato",resOk="Risultato",pos="Pos.",who="Pilota",team="Team",gap="Tempo"),
+"fr":dict(res="Résultats",resNone="Aucune course n'est encore terminée. Les courses terminées et leurs résultats s'affichent ici.",resSrc="Source",resLook="Voir le résultat",resOk="Résultat",pos="Pos.",who="Pilote",team="Équipe",gap="Temps"),
+"de":dict(res="Ergebnisse",resNone="Noch kein Rennen ist beendet. Beendete Rennen und ihre Ergebnisse erscheinen hier.",resSrc="Quelle",resLook="Ergebnis ansehen",resOk="Ergebnis",pos="Pos.",who="Fahrer",team="Team",gap="Zeit"),
+"ja":dict(res="結果",resNone="終了したレースはまだありません。終了したレースと結果はここに表示されます。",resSrc="出典",resLook="結果を見る",resOk="結果",pos="順位",who="ドライバー",team="チーム",gap="タイム"),
+"zh":dict(res="成绩",resNone="还没有比赛结束。已结束的比赛和成绩会显示在这里。",resSrc="来源",resLook="查看成绩",resOk="成绩",pos="名次",who="车手",team="车队",gap="时间"),
+"ru":dict(res="Результаты",resNone="Ни одна гонка ещё не завершилась. Завершённые гонки и их результаты появятся здесь.",resSrc="Источник",resLook="Смотреть результат",resOk="Результат",pos="Поз.",who="Пилот",team="Команда",gap="Время"),
+"hi":dict(res="नतीजे",resNone="अभी कोई रेस खत्म नहीं हुई है। खत्म हुई रेस और उनके नतीजे यहाँ दिखेंगे।",resSrc="स्रोत",resLook="नतीजा देखें",resOk="नतीजा",pos="स्थान",who="ड्राइवर",team="टीम",gap="समय"),
+}
+for _l,_d in _RES.items(): T[_l].update(_d)

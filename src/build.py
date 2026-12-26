@@ -7,6 +7,7 @@
  - watch.json: where to watch per country/series
  - youtube.json: free YouTube live streams per series (country limits, event filter)
  - venues.py: location + kind for venues with no circuit outline (shown on a dotted world map; world.json from worlddots.py)
+ - results.json: results of finished events (key = event id), shown in the Results tab
  - meta.json: {"checked": "YYYY-MM-DD"} date of last automatic check
 """
 import json,subprocess,os,hashlib,sys
@@ -42,7 +43,7 @@ ev.sort(key=lambda e:e["ss"][-1][1])
 meta=json.load(open("meta.json"))
 t=open("tpl.html").read()
 j=lambda x:json.dumps(x,ensure_ascii=False,separators=(',',':'))
-o=t.replace('__DATA__',j(ev)).replace('__MAPS__',open('maps.json').read()).replace('__MAPSBG__',open('mapsbg.json').read()).replace('__WATCH__',j(json.load(open('watch.json')))).replace('__CHECKED__',meta["checked"]).replace('__YT__',j({k:v for k,v in json.load(open('youtube.json')).items() if not k.startswith('_')})).replace('__WORLD__',WD['d']).replace('__WH__',str(WD['rows'])).replace('__I18N__',j(__import__('i18n').T))
+o=t.replace('__DATA__',j(ev)).replace('__MAPS__',open('maps.json').read()).replace('__MAPSBG__',open('mapsbg.json').read()).replace('__WATCH__',j(json.load(open('watch.json')))).replace('__CHECKED__',meta["checked"]).replace('__YT__',j({k:v for k,v in json.load(open('youtube.json')).items() if not k.startswith('_')})).replace('__WORLD__',WD['d']).replace('__WH__',str(WD['rows'])).replace('__I18N__',j(__import__('i18n').T)).replace('__RES__',j({k:v for k,v in json.load(open('results.json')).items() if not k.startswith('_')}))
 # version shown in the footer: a short fingerprint of the page, so the same data always gives the same version
 # and anyone can see on the live site whether the newest build is the one being served
 ver=hashlib.sha256(o.encode()).hexdigest()[:7]

@@ -1,0 +1,4 @@
+{
+ "_about": "Results of finished events, filled by the weekly update. Key = event id as in the page (series-round, e.g. fe-1, supercross-3; extra events like tests use series-0x1). races: session key (race, race1, race2, feature, finish...) -> rows [position, name, team, time or gap (optional)]. src: the official results page used.",
+ "_example": {"src": "https://www.example.com/results", "races": {"race": [["1", "Driver Name", "Team Name", "1:30:00.000"], ["2", "Other Driver", "Other Team", "+1.234"]]}}
+}

@@ -60,6 +60,8 @@ header .wrap{display:flex;align-items:center;gap:12px;justify-content:space-betw
 .tabs{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px;margin-bottom:18px;gap:4px}
 .tabs button{background:none;border:0;border-radius:7px;padding:8px 18px;min-height:40px;font-weight:600;color:var(--mute)}
 .tabs button[aria-selected=true]{background:var(--red);color:#fff}
+@media(max-width:480px){.tabs{display:flex;width:100%}.tabs button{flex:1 1 auto;padding:8px 8px;font-size:14px;line-height:1.15}}
+.res table{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 16px}.res th{text-align:left;color:var(--mute);font-weight:600;font-size:13px;padding:4px 6px;border-bottom:1px solid var(--line)}.res td{padding:5px 6px;border-bottom:1px solid var(--line)}.res td:first-child{width:2.5em;font-weight:700}.res h4{margin:4px 0 2px;font-size:16px}.res .src{font-size:13px;color:var(--mute)}.res .src a,.res .look a{color:inherit}.res .panel{display:none;grid-template-columns:minmax(0,1fr)}.ev.res.open .panel{display:block}
 .wkh{margin:0 0 14px;font-size:28px}
 .days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
 .day{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
@@ -73,7 +75,6 @@ header .wrap{display:flex;align-items:center;gap:12px;justify-content:space-betw
 .month{margin:28px 0 10px;font-size:30px;color:#fff;border-bottom:1px solid var(--line);padding-bottom:6px}
 .ev{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
 .ev.home{border-color:rgba(225,6,0,.6)}
-.ev.past{opacity:.45}
 .ev>button{display:grid;grid-template-columns:72px minmax(0,1fr) 24px;gap:14px;align-items:center;width:100%;background:none;border:0;padding:14px 16px;text-align:left;min-height:64px}
 .date{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:24px;line-height:1;text-align:center}
 .date small{display:block;font:500 13px Barlow,sans-serif;color:var(--mute);margin-top:4px}
@@ -153,7 +154,7 @@ header .wrap{display:flex;align-items:center;gap:12px;justify-content:space-betw
   <div class="map hmap" id="hmap"></div>
 </div></section>
 <main class="band"><div class="wrap">
-  <div class="tabs" role="tablist"><button role="tab" id="tCal" data-v="cal" aria-selected="true"></button><button role="tab" id="tWk" data-v="wk" aria-selected="false"></button></div>
+  <div class="tabs" role="tablist"><button role="tab" id="tCal" data-v="cal" aria-selected="true"></button><button role="tab" id="tWk" data-v="wk" aria-selected="false"></button><button role="tab" id="tRes" data-v="res" aria-selected="false"></button></div>
   <div class="bar" id="bar">
     <button class="sbtn" id="sbtn" aria-expanded="false" aria-controls="picker"><b id="sT">Series</b><span id="sS"></span><b>▾</b></button>
     <button data-b="1" aria-pressed="false" id="fBig">Big races</button>
@@ -162,6 +163,7 @@ header .wrap{display:flex;align-items:center;gap:12px;justify-content:space-betw
   <div class="picker" id="picker" hidden><div class="pact"><button id="pAll">All</button><button id="pNone">Clear</button><button class="go" id="pGo">Done</button></div><div class="pgrid" id="pgrid"></div></div>
   <div id="list"></div>
   <div id="wkv" hidden></div>
+  <div id="rsv" hidden></div>
   <p class="note" id="note"></p>
   <p class="ver">RACEWEEK · __VER__</p>
   <p class="note" style="border:0;margin-top:0;padding-top:0">Circuit maps: <a href="https://www.openstreetmap.org/copyright" style="color:inherit">© OpenStreetMap contributors</a> and <a href="https://github.com/bacinger/f1-circuits" style="color:inherit">bacinger/f1-circuits</a>.</p>
@@ -175,6 +177,7 @@ const W=__WATCH__;
 const WH=__WH__;
 const YT=__YT__;
 const CHECKED="__CHECKED__";
+const RES=__RES__;
 const T=__I18N__;
 const F=(s,o)=>s.replace(/\{(\w+)\}/g,(_,k)=>o[k]);
 const C=[["BR","pt"],["US","en"],["AR","es"],["MX","es"],["AL","en"],["AD","es"],["AT","de"],["BY","en"],["BE","fr"],["BA","en"],["BG","en"],["HR","en"],["CY","en"],["CZ","en"],["DK","en"],["EE","en"],["FI","en"],["FR","fr"],["DE","de"],["GR","en"],["HU","en"],["IS","en"],["IE","en"],["IT","it"],["XK","en"],["LV","en"],["LI","de"],["LT","en"],["LU","fr"],["MT","en"],["MD","en"],["MC","fr"],["ME","en"],["NL","en"],["MK","en"],["NO","en"],["PL","en"],["PT","pt"],["RO","en"],["RU","ru"],["SM","it"],["RS","en"],["SK","en"],["SI","en"],["ES","es"],["SE","en"],["CH","de"],["TR","en"],["UA","en"],["GB","en"],["VA","it"],["CA","en"],["CL","es"],["CO","es"],["JP","ja"],["CN","zh"],["IN","hi"],["AU","en"],["NZ","en"],["ZA","en"],["XX","en"]];
@@ -185,7 +188,7 @@ const SN={superformula:"Super Formula",gtwc:"GT World",btcc:"BTCC",motoamerica:"
 const GR=[["g1",["f1","f2","f3","fe","indycar","superformula"]],["g2",["motogp","moto2","moto3","wsbk","motoamerica","tt"]],["g3",["wec","imsa","gtwc","n24","pikes","goodwood"]],["g4",["nascar","supercars","dtm","supergt","btcc"]],["g5",["wrc","dakar","mxgp","supercross"]]];
 const SF={superformula:"Super Formula",gtwc:"GT World Challenge",btcc:"BTCC",motoamerica:"MotoAmerica",supercross:"Supercross",mxgp:"MXGP",f2:"Formula 2",f3:"Formula 3",moto2:"Moto2",moto3:"Moto3",supergt:"Super GT",dtm:"DTM",f1:"Formula 1",motogp:"MotoGP",wec:"WEC",fe:"Formula E",indycar:"IndyCar",nascar:"NASCAR Cup",imsa:"IMSA",wrc:"WRC Rally",dakar:"Dakar",wsbk:"WorldSBK",supercars:"Supercars",tt:"Isle of Man TT",n24:"Nürburgring 24 Hours",pikes:"Pikes Peak Hill Climb",goodwood:"Goodwood Festival of Speed"};
 const tz=Intl.DateTimeFormat().resolvedOptions().timeZone;
-let st={c:null,h:false,b:false,open:{},sel:null};
+let st={c:null,h:false,b:false,open:{},ropen:{},sel:null};
 try{st.sel=JSON.parse(localStorage.getItem("rw-series")||"null")}catch(e){}
 const ALL=GR.flatMap(g=>g[1]);if(!Array.isArray(st.sel))st.sel=ALL.slice();
 const on=s=>st.sel.includes(s);
@@ -249,8 +252,20 @@ function last(e){return e.ss[e.ss.length-1][1]}
 // when an event is over: start of its last session plus its length (24h, 12h, 2h40, 100 min, 1812 km), 2 hours if unknown
 function dur(e){const s=e.len||"";let m;if(m=s.match(/^(\d+)h(\d+)?$/))return (+m[1]+(+m[2]||0)/60)*36e5;if(m=s.match(/^(\d+) ?min$/))return +m[1]*6e4;if(/km$/.test(s))return 10*36e5;return 2*36e5}
 function endMs(e){return Date.parse(last(e))+dur(e)}
-// finished events leave the calendar 2 hours after they end; until then they are shown faded
-function gone(e,now){return endMs(e)+2*36e5<now}
+// an event leaves the calendar as soon as it ends and moves to the results tab
+function gone(e,now){return endMs(e)<now}
+// finished events, newest first, with the results recorded in results.json (filled by the weekly update)
+function results(){
+  const l=L(),now=Date.now();
+  const ev=EV.filter(e=>gone(e,now)&&on(e.s)&&(!st.h||e.cc===st.c)&&(!st.b||e.cl)).sort((a,b)=>endMs(b)-endMs(a));
+  if(!ev.length){$("rsv").innerHTML=`<p class="empty">${esc(l.resNone)}</p>`;return}
+  $("rsv").innerHTML=ev.map(e=>{
+    const id=e.id,r=RES[id],home=e.cc===st.c,op=!!st.ropen[id];
+    const d1=fmt(first(e),{day:"numeric"}),d2=fmt(last(e),{day:"numeric"}),mon=fmt(last(e),{month:"short"});
+    const tbl=r?Object.entries(r.races||{}).map(([k,rows])=>{const g=rows.some(x=>x[3]);return `<h4>${esc(sname(e,k))}</h4><table><thead><tr><th>${esc(l.pos)}</th><th>${esc(l.who)}</th><th>${esc(l.team)}</th>${g?`<th>${esc(l.gap)}</th>`:""}</tr></thead><tbody>${rows.map(x=>`<tr><td>${esc(x[0])}</td><td>${esc(x[1])}</td><td>${esc(x[2]||"")}</td>${g?`<td>${esc(x[3]||"")}</td>`:""}</tr>`).join("")}</tbody></table>`}).join("")+(r.src?`<p class="src">${esc(l.resSrc)}: <a href="${esc(r.src)}" target="_blank" rel="noopener">${esc(new URL(r.src).hostname.replace(/^www\./,""))}</a></p>`:"")
+      :`<p class="look"><a href="https://www.google.com/search?q=${encodeURIComponent(SF[e.s]+" "+e.n+" "+last(e).slice(0,4)+" results")}" target="_blank" rel="noopener">${esc(l.resLook)}</a></p>`;
+    return `<div class="ev res${home?" home":""}${op?" open":""}" data-id="${id}"><button aria-expanded="${op}"><div class="date">${d1===d2?esc(d2):esc(d1)+"–"+esc(d2)}<small>${esc(mon)}</small></div><div><span class="tag t-${e.s}">${SN[e.s]}</span> <h3>${esc(e.n)}</h3><div class="meta"><span>${esc(e.city)}, ${esc(rn(e.cc))}</span>${r?`<span class="chip home">${esc(l.resOk)}</span>`:""}</div></div><span class="arr">›</span></button><div class="panel">${tbl}</div></div>`}).join("");
+}
 function weekend(){
   const l=L(),now=new Date(),wd=now.getDay(),fri=new Date(now);fri.setHours(0,0,0,0);
   fri.setDate(fri.getDate()+(wd>=5||wd===0?-((wd+2)%7):5-wd));
@@ -265,11 +280,12 @@ function weekend(){
   $("wkv").innerHTML=h;
 }
 function render(){
-  const v=location.hash==="#weekend"?"wk":"cal";
-  $("tCal").textContent=L().cal;$("tWk").textContent=L().wk;
-  $("tCal").setAttribute("aria-selected",v==="cal");$("tWk").setAttribute("aria-selected",v==="wk");
-  $("list").hidden=v!=="cal";$("wkv").hidden=v!=="wk";
+  const v=location.hash==="#weekend"?"wk":location.hash==="#results"?"res":"cal";
+  $("tCal").textContent=L().cal;$("tWk").textContent=L().wk;$("tRes").textContent=L().res;
+  $("tCal").setAttribute("aria-selected",v==="cal");$("tWk").setAttribute("aria-selected",v==="wk");$("tRes").setAttribute("aria-selected",v==="res");
+  $("list").hidden=v!=="cal";$("wkv").hidden=v!=="wk";$("rsv").hidden=v!=="res";
   if(v==="wk")weekend();
+  if(v==="res")results();
   const l=L();document.documentElement.lang=lang();
   $("cbtn").textContent=st.c==="XX"?l.other:rn(st.c);
   $("sT").textContent=l.series;
@@ -286,9 +302,9 @@ function render(){
   for(const e of ev){
     const m=fmt(last(e),{month:"long",year:"numeric"});
     if(m!==mo){html+=`<h2 class="month">${esc(m.charAt(0).toUpperCase()+m.slice(1))}</h2>`;mo=m}
-    const id=e.id,home=e.cc===st.c,past=endMs(e)<now;
+    const id=e.id,home=e.cc===st.c;
     const d1=fmt(first(e),{day:"numeric"}),d2=fmt(last(e),{day:"numeric"}),m1=fmt(first(e),{month:"short"}),m2=fmt(last(e),{month:"short"}),mon=m1===m2?m2:m1+"–"+m2;
-    html+=`<div class="ev${home?" home":""}${past?" past":""}${st.open[id]?" open":""}" data-id="${id}">
+    html+=`<div class="ev${home?" home":""}${st.open[id]?" open":""}" data-id="${id}">
 <button aria-expanded="${!!st.open[id]}"><div class="date">${d1===d2?esc(d2):esc(d1)+"–"+esc(d2)}<small>${esc(mon)}</small></div>
 <div><span class="tag t-${e.s}">${SN[e.s]}</span> <h3>${esc(e.n)}</h3>
 <div class="meta"><span>${esc(e.city)}, ${esc(rn(e.cc))}</span>${e.r&&!["tt","n24","pikes","goodwood","dakar"].includes(e.s)?`<span>${l.rnd} ${e.r}</span>`:""}${e.sp&&e.s==="f1"?`<span class="chip">${l.sprint}</span>`:""}${e.t?`<span class="chip">${esc(l.test)}</span>`:""}${e.dh?`<span class="chip">${l.dh}</span>`:""}${e.cl?`<span class="chip">${l.big1}</span>`:""}${e.len?`<span class="chip">${esc(e.len)}</span>`:""}${home?`<span class="chip home">${esc(l.homeChip)}</span>`:""}</div></div>
@@ -328,7 +344,8 @@ $("bar").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b
   if(b.dataset.b){st.b=!st.b;b.setAttribute("aria-pressed",st.b)}
   if(b.dataset.h){st.h=!st.h;b.setAttribute("aria-pressed",st.h)}
   hero();render()});
-document.querySelector(".tabs").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;location.hash=b.dataset.v==="wk"?"weekend":"";if(b.dataset.v!=="wk"&&location.hash==="#weekend")location.hash="";render()});
+document.querySelector(".tabs").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;location.hash=b.dataset.v==="wk"?"weekend":b.dataset.v==="res"?"results":"";render()});
+$("rsv").addEventListener("click",ev=>{const b=ev.target.closest(".ev>button");if(!b)return;const p=b.parentNode,o=p.classList.toggle("open");st.ropen[p.dataset.id]=o;b.setAttribute("aria-expanded",o)});
 addEventListener("hashchange",render);
 $("picker").addEventListener("change",ev=>{const i=ev.target;if(!i.value)return;st.sel=i.checked?[...new Set([...st.sel,i.value])]:st.sel.filter(s=>s!==i.value);saveSel();hero();render()});
 $("picker").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;

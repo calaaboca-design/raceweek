@@ -87,12 +87,13 @@ def add(s,r,n,c,city,cc,tz,ss,**kw):
     ev.append(dict(s=s,r=r,n=n,c=c,city=city,cc=cc,ss=[[k,at(D(d),t,tz)] for k,d,t in ss],**kw))
 ET,CT,MT,PT="America/New_York","America/Chicago","America/Phoenix","America/Los_Angeles"
 # Formula E 2026/27: qualifying + race same day
-fe=[("Jeddah E-Prix","Jeddah Corniche Circuit","Jeddah","SA","Asia/Riyadh",["2026-12-18","2026-12-19"],"20:00"),
-("Mexico City E-Prix","Autódromo Hermanos Rodríguez","Mexico City","MX","America/Mexico_City",["2027-01-16"],"16:05"),
+fe=[("Mexico City E-Prix","Autódromo Hermanos Rodríguez","Mexico City","MX","America/Mexico_City",["2027-01-16"],"16:05"),
 ("Austin E-Prix","Circuit of the Americas","Austin","US",CT,["2027-02-06"],"15:05"),
 ("Miami E-Prix","Miami International Autodrome","Miami","US",ET,["2027-02-20"],"15:05"),
 ("São Paulo E-Prix","Anhembi Sambadrome Circuit","São Paulo","BR","America/Sao_Paulo",["2027-03-13"],"14:05"),
-("Sanya E-Prix","Haitang Bay Circuit","Sanya","CN","Asia/Shanghai",["2027-04-17"],"15:05"),
+("Sanya E-Prix","Haitang Bay Circuit","Sanya","CN","Asia/Shanghai",["2027-04-03"],"15:05"),
+# Jeddah moved from 18-19 Dec 2026 to 16-17 Apr 2027 (Formula E, 12 Nov 2026); Sanya moved to 3 Apr
+("Jeddah E-Prix","Jeddah Corniche Circuit","Jeddah","SA","Asia/Riyadh",["2027-04-16","2027-04-17"],"20:00"),
 ("Monaco E-Prix","Circuit de Monaco","Monte Carlo","MC","Europe/Monaco",["2027-05-01","2027-05-02"],"15:05"),
 ("Berlin E-Prix","Tempelhof Airport Street Circuit","Berlin","DE","Europe/Berlin",["2027-05-08","2027-05-09"],"15:05"),
 ("London E-Prix","Brands Hatch","Kent","GB","Europe/London",["2027-05-29","2027-05-30"],"15:05"),
