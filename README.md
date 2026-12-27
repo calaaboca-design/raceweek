@@ -25,6 +25,7 @@ Live site: https://calaaboca-design.github.io/raceweek/ (GitHub Pages, from `mai
 | `tpl.html` | Page layout, style and behaviour |
 | `results.json` | Results of finished events (key = event id), shown in the Results tab |
 | `meta.json` | Date of the last check of the calendars |
+| `icon.svg` | The RW logo used as the site icon (embedded in `tpl.html` with a 32 px and a 180 px PNG) |
 
 ## Credits
 Circuit outlines: [bacinger/f1-circuits](https://github.com/bacinger/f1-circuits) (MIT) and © OpenStreetMap contributors (ODbL).
