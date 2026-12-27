@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="raceweek-build" content="946b274">
+<meta charset="utf-8"><meta name="raceweek-build" content="56a2595">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Motorsport calendar</title>
 <!-- site icon: the RW logo (source in src/icon.svg) -->
@@ -46,10 +46,10 @@ header .wrap{display:flex;align-items:center;gap:12px;justify-content:space-betw
 .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
 .bar button{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 16px;min-height:44px;font-weight:600}
 .bar button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
-.tzw{flex:1 1 100%;display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding-left:16px;min-height:44px;font-weight:600}
+.tzw{flex:1 1 100%;display:grid;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px 6px 16px}
 .tzw[hidden]{display:none}
-.tzw span{white-space:nowrap}
-.tzw select{flex:1 1 auto;width:100%;background:transparent;color:var(--mute);border:0;font:500 16px Barlow,system-ui,sans-serif;padding:10px 12px 10px 0;min-height:44px}
+.tzw span{font-size:13px;font-weight:600;color:var(--mute)}
+.tzw select{width:100%;background:transparent;color:var(--ink);border:0;font:600 16px Barlow,system-ui,sans-serif;padding:2px 0;min-height:32px;text-overflow:ellipsis}
 .tzw option{background:var(--panel);color:var(--ink)}
 .sbtn{flex:1 1 260px;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left}
 .sbtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mute);font-weight:500}
@@ -176,7 +176,7 @@ header .wrap{display:flex;align-items:center;gap:12px;justify-content:space-betw
   <div id="wkv" hidden></div>
   <div id="rsv" hidden></div>
   <p class="note" id="note"></p>
-  <p class="ver">RACEWEEK · 27.0.1</p>
+  <p class="ver">RACEWEEK · 27.0.2</p>
   <p class="note" style="border:0;margin-top:0;padding-top:0">Circuit maps: <a href="https://www.openstreetmap.org/copyright" style="color:inherit">© OpenStreetMap contributors</a> and <a href="https://github.com/bacinger/f1-circuits" style="color:inherit">bacinger/f1-circuits</a>.</p>
 </div></main>
 <script>
@@ -225,6 +225,8 @@ const zone=()=>{const c=st.c;if(c in zc)return zc[c];let z=tz;
 // a time zone in words, e.g. "Brasilia Standard Time (GMT-3)"; falls back to the IANA name on old browsers
 const zLabel=(z,city)=>{const pre=city?city+" · ":"";try{const p=n=>new Intl.DateTimeFormat(loc(),{timeZone:z,timeZoneName:n}).formatToParts(new Date()).find(x=>x.type==="timeZoneName").value;return pre+p("longGeneric")+" ("+p("shortOffset")+")"}catch(e){return pre+z}};
 const tzName=()=>{const z=zone(),x=(ZM[st.c]||[]).find(y=>y[0]===z);return zLabel(z,x&&x[1])};
+// short form for the menu, e.g. "New York (GMT-5)"
+const zShort=(z,city)=>{try{const o=new Intl.DateTimeFormat(loc(),{timeZone:z,timeZoneName:"shortOffset"}).formatToParts(new Date()).find(x=>x.type==="timeZoneName").value;return city+" ("+o+")"}catch(e){return city}};
 // midnight of a calendar day (month 1-12) in a zone, as ms
 const zMid=(y,m,d,z)=>{const u=Date.UTC(y,m-1,d);let t=u-offAt(u,z);return u-offAt(t,z)};
 let st={c:null,h:false,b:false,open:{},ropen:{},sel:null};
@@ -366,7 +368,7 @@ function render(){
   const zl=ZM[st.c];
   $("note").textContent=F(Z1[st.c]||zl?l.zC:l.zD,{z:tzName()})+(zl?" "+l.zM:"")+" "+l.note+" "+l.chk+" "+new Date(CHECKED+"T12:00Z").toLocaleDateString(loc(),{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"})+".";
   $("tzw").hidden=!zl;
-  if(zl){$("tzT").textContent=l.tzL;const cur=zone();$("tzs").innerHTML=zl.filter(x=>zOk(x[0])).map(([z,city])=>`<option value="${esc(z)}"${z===cur?" selected":""}>${esc(zLabel(z,city))}</option>`).join("")}
+  if(zl){$("tzT").textContent=l.tzL;const cur=zone();$("tzs").innerHTML=zl.filter(x=>zOk(x[0])).map(([z,city])=>`<option value="${esc(z)}"${z===cur?" selected":""}>${esc(zShort(z,city))}</option>`).join("")}
   let ev=EV.filter(e=>!gone(e,now)&&on(e.s)&&(!st.h||e.cc===st.c)&&(!st.b||e.cl));
   if(!ev.length){$("list").innerHTML=`<p class="empty">${esc(st.sel.length?l.none:l.none2)}</p>`;return}
   let html="",mo="";
