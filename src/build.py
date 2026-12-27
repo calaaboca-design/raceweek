@@ -9,8 +9,9 @@
  - venues.py: location + kind for venues with no circuit outline (shown on a dotted world map; world.json from worlddots.py)
  - results.json: results of finished events (key = event id), shown in the Results tab
  - meta.json: {"checked": "YYYY-MM-DD"} date of last automatic check
+ - version.txt: version shown in the footer (27.1 = new feature or visible change, 27.0.1 = small fix or data update)
 """
-import json,subprocess,os,hashlib,sys
+import json,subprocess,os,hashlib,sys,re
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 ev=json.loads(subprocess.run(["python3","gen.py"],capture_output=True,text=True,check=True).stdout)
 open("data.json","w").write(json.dumps(ev,ensure_ascii=False))
@@ -44,10 +45,13 @@ meta=json.load(open("meta.json"))
 t=open("tpl.html").read()
 j=lambda x:json.dumps(x,ensure_ascii=False,separators=(',',':'))
 o=t.replace('__DATA__',j(ev)).replace('__MAPS__',open('maps.json').read()).replace('__MAPSBG__',open('mapsbg.json').read()).replace('__WATCH__',j(json.load(open('watch.json')))).replace('__CHECKED__',meta["checked"]).replace('__YT__',j({k:v for k,v in json.load(open('youtube.json')).items() if not k.startswith('_')})).replace('__WORLD__',WD['d']).replace('__WH__',str(WD['rows'])).replace('__I18N__',j(__import__('i18n').T)).replace('__RES__',j({k:v for k,v in json.load(open('results.json')).items() if not k.startswith('_')}))
-# version shown in the footer: a short fingerprint of the page, so the same data always gives the same version
-# and anyone can see on the live site whether the newest build is the one being served
-ver=hashlib.sha256(o.encode()).hexdigest()[:7]
-o=o.replace('__VER__',ver)
+# version shown in the footer comes from version.txt (YY.minor, or YY.minor.patch for small fixes; see README)
+ver=open("version.txt").read().strip()
+if not re.fullmatch(r"\d{2}\.\d+(\.\d+)?",ver): sys.exit(f"version.txt must look like 27.1 or 27.0.1, not {ver!r}")
+# a short fingerprint of the page stays in a meta tag, so the same data always gives the same build id
+# and anyone can check on the live site whether the newest build is the one being served
+fp=hashlib.sha256(o.encode()).hexdigest()[:7]
+o=o.replace('__VER__',ver).replace('<meta charset="utf-8">','<meta charset="utf-8"><meta name="raceweek-build" content="'+fp+'">',1)
 root=os.path.join("..","index.html")
 open(root,"w").write(o.replace('<meta name="claude:search"','<meta name="description"',1))
-print("built:",len(ev),"events,",sum(1 for e in ev if e.get("o")),"with official times; version",ver,"-> index.html")
+print("built:",len(ev),"events,",sum(1 for e in ev if e.get("o")),"with official times; version",ver,"build",fp,"-> index.html")

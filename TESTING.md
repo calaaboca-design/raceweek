@@ -3,6 +3,7 @@
 Automatic checks only catch broken data. Eduardo finds problems by looking at the page, so look at it the same way.
 
 ## 1. Build
+- Raise `src/version.txt` (see README, Version number)
 - `python3 src/build.py` (writes `index.html` at the root; note the version it prints)
 - `python3 tools/check_build.py` must say "automatic checks passed"
 
@@ -16,7 +17,9 @@ Automatic checks only catch broken data. Eduardo finds problems by looking at th
 - [ ] Calendar and This weekend tabs both work; try a date in the middle of a long event (Dakar, Le Mans, Nürburgring 24h).
 - [ ] Where to watch shows for the chosen country.
 - [ ] A finished event leaves the calendar when it ends and shows in Results; an event with recorded results opens to the full classification.
-- [ ] Footer shows `RACEWEEK · <version>` matching the build.
+- [ ] Footer shows `RACEWEEK · <version>` matching `src/version.txt`, and the time zone sentence names the zone in words (e.g. "Brasília / São Paulo · Horário Padrão de Brasília (GMT-3)").
+- [ ] Time zones: pick United States: the Time zone menu shows and changing it moves every time (hero, calendar, This weekend). Pick Japan: no menu, times in Japan time. Pick Other country: times in the device's zone.
+- [ ] Every new country in the picker gets a zone in `Z1` or a list in `ZM` (`tpl.html`); `check_build.py` fails otherwise.
 
 ## 3. When circuit maps change
 - `python3 tools/tracksheet.py` and look at every outline in `tracks.html`.

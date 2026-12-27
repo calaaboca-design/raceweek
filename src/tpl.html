@@ -46,6 +46,10 @@ header .wrap{display:flex;align-items:center;gap:12px;justify-content:space-betw
 .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
 .bar button{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 16px;min-height:44px;font-weight:600}
 .bar button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.tzw{flex:1 1 260px;display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding-left:16px;min-height:44px;font-weight:600}
+.tzw[hidden]{display:none}
+.tzw select{flex:1 1 auto;width:100%;background:transparent;color:var(--mute);border:0;font:500 16px Barlow,system-ui,sans-serif;padding:10px 12px 10px 0;min-height:44px}
+.tzw option{background:var(--panel);color:var(--ink)}
 .sbtn{flex:1 1 260px;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left}
 .sbtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mute);font-weight:500}
 .sbtn b{white-space:nowrap}
@@ -164,6 +168,7 @@ header .wrap{display:flex;align-items:center;gap:12px;justify-content:space-betw
     <button class="sbtn" id="sbtn" aria-expanded="false" aria-controls="picker"><b id="sT">Series</b><span id="sS"></span><b>▾</b></button>
     <button data-b="1" aria-pressed="false" id="fBig">Big races</button>
     <button data-h="1" aria-pressed="false" id="fHome">Only my country</button>
+    <label class="tzw" id="tzw" hidden><span id="tzT">Time zone</span><select id="tzs"></select></label>
   </div>
   <div class="picker" id="picker" hidden><div class="pact"><button id="pAll">All</button><button id="pNone">Clear</button><button class="go" id="pGo">Done</button></div><div class="pgrid" id="pgrid"></div></div>
   <div id="list"></div>
@@ -193,6 +198,34 @@ const SN={superformula:"Super Formula",gtwc:"GT World",btcc:"BTCC",motoamerica:"
 const GR=[["g1",["f1","f2","f3","fe","indycar","superformula"]],["g2",["motogp","moto2","moto3","wsbk","motoamerica","tt"]],["g3",["wec","imsa","gtwc","n24","pikes","goodwood"]],["g4",["nascar","supercars","dtm","supergt","btcc"]],["g5",["wrc","dakar","mxgp","supercross"]]];
 const SF={superformula:"Super Formula",gtwc:"GT World Challenge",btcc:"BTCC",motoamerica:"MotoAmerica",supercross:"Supercross",mxgp:"MXGP",f2:"Formula 2",f3:"Formula 3",moto2:"Moto2",moto3:"Moto3",supergt:"Super GT",dtm:"DTM",f1:"Formula 1",motogp:"MotoGP",wec:"WEC",fe:"Formula E",indycar:"IndyCar",nascar:"NASCAR Cup",imsa:"IMSA",wrc:"WRC Rally",dakar:"Dakar",wsbk:"WorldSBK",supercars:"Supercars",tt:"Isle of Man TT",n24:"Nürburgring 24 Hours",pikes:"Pikes Peak Hill Climb",goodwood:"Goodwood Festival of Speed"};
 const tz=Intl.DateTimeFormat().resolvedOptions().timeZone;
+// time zones: race times follow the country picked. One zone per country, or a list for countries with more than one
+// (first = default; the device's own zone is used when it is one of them or keeps the same clock). "Other country" uses the device's zone.
+const Z1={AR:"America/Argentina/Buenos_Aires",AL:"Europe/Tirane",AD:"Europe/Andorra",AT:"Europe/Vienna",BY:"Europe/Minsk",BE:"Europe/Brussels",BA:"Europe/Sarajevo",BG:"Europe/Sofia",HR:"Europe/Zagreb",CY:"Asia/Nicosia",CZ:"Europe/Prague",DK:"Europe/Copenhagen",EE:"Europe/Tallinn",FI:"Europe/Helsinki",FR:"Europe/Paris",DE:"Europe/Berlin",GR:"Europe/Athens",HU:"Europe/Budapest",IS:"Atlantic/Reykjavik",IE:"Europe/Dublin",IT:"Europe/Rome",XK:"Europe/Belgrade",LV:"Europe/Riga",LI:"Europe/Vaduz",LT:"Europe/Vilnius",LU:"Europe/Luxembourg",MT:"Europe/Malta",MD:"Europe/Chisinau",MC:"Europe/Monaco",ME:"Europe/Podgorica",NL:"Europe/Amsterdam",MK:"Europe/Skopje",NO:"Europe/Oslo",PL:"Europe/Warsaw",RO:"Europe/Bucharest",SM:"Europe/San_Marino",RS:"Europe/Belgrade",SK:"Europe/Bratislava",SI:"Europe/Ljubljana",SE:"Europe/Stockholm",CH:"Europe/Zurich",TR:"Europe/Istanbul",UA:"Europe/Kiev",GB:"Europe/London",VA:"Europe/Vatican",CO:"America/Bogota",JP:"Asia/Tokyo",CN:"Asia/Shanghai",IN:"Asia/Kolkata",NZ:"Pacific/Auckland",ZA:"Africa/Johannesburg"};
+const ZM={US:[["America/New_York","New York"],["America/Chicago","Chicago"],["America/Denver","Denver"],["America/Phoenix","Phoenix"],["America/Los_Angeles","Los Angeles"],["America/Anchorage","Anchorage"],["Pacific/Honolulu","Honolulu"]],
+CA:[["America/Toronto","Toronto"],["America/St_Johns","St. John's"],["America/Halifax","Halifax"],["America/Winnipeg","Winnipeg"],["America/Regina","Regina"],["America/Edmonton","Edmonton"],["America/Vancouver","Vancouver"]],
+MX:[["America/Mexico_City","Ciudad de México"],["America/Cancun","Cancún"],["America/Mazatlan","Mazatlán"],["America/Hermosillo","Hermosillo"],["America/Tijuana","Tijuana"]],
+BR:[["America/Sao_Paulo","Brasília / São Paulo"],["America/Noronha","Fernando de Noronha"],["America/Manaus","Manaus"],["America/Rio_Branco","Rio Branco"]],
+CL:[["America/Santiago","Santiago"],["America/Punta_Arenas","Punta Arenas"],["Pacific/Easter","Isla de Pascua"]],
+AU:[["Australia/Sydney","Sydney"],["Australia/Brisbane","Brisbane"],["Australia/Adelaide","Adelaide"],["Australia/Darwin","Darwin"],["Australia/Perth","Perth"]],
+RU:[["Europe/Moscow","Москва"],["Europe/Kaliningrad","Калининград"],["Europe/Samara","Самара"],["Asia/Yekaterinburg","Екатеринбург"],["Asia/Omsk","Омск"],["Asia/Krasnoyarsk","Красноярск"],["Asia/Irkutsk","Иркутск"],["Asia/Yakutsk","Якутск"],["Asia/Vladivostok","Владивосток"],["Asia/Magadan","Магадан"],["Asia/Kamchatka","Камчатка"]],
+ES:[["Europe/Madrid","Madrid"],["Atlantic/Canary","Canarias"]],
+PT:[["Europe/Lisbon","Lisboa"],["Atlantic/Azores","Açores"]]};
+// minutes a zone is ahead of UTC at a moment (ms), read from the browser's own time zone data
+const offAt=(ms,z)=>{const p={};for(const x of new Intl.DateTimeFormat("en-US",{timeZone:z,hourCycle:"h23",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric",second:"numeric"}).formatToParts(new Date(ms)))p[x.type]=x.value;return Date.UTC(+p.year,p.month-1,+p.day,+p.hour%24,+p.minute,+p.second)-Math.floor(ms/1000)*1000};
+const zOk=z=>{try{new Intl.DateTimeFormat("en-US",{timeZone:z});return true}catch(e){return false}};
+const zKey=z=>[0,6].map(m=>offAt(Date.UTC(2027,m,15),z)).join();
+let zs={},zc={};try{zs=JSON.parse(localStorage.getItem("rw-tz")||"{}")||{}}catch(e){}
+const zone=()=>{const c=st.c;if(c in zc)return zc[c];let z=tz;
+  if(Z1[c])z=Z1[c];
+  else if(ZM[c]){const l=ZM[c].filter(x=>zOk(x[0]));let m=l.find(x=>x[0]===zs[c])||l.find(x=>x[0]===tz);
+    if(!m){try{const k=zKey(tz);m=l.find(x=>zKey(x[0])===k)}catch(e){}}
+    if(m||l[0])z=(m||l[0])[0]}
+  if(!zOk(z))z=tz;return zc[c]=z};
+// a time zone in words, e.g. "Brasilia Standard Time (GMT-3)"; falls back to the IANA name on old browsers
+const zLabel=(z,city)=>{const pre=city?city+" · ":"";try{const p=n=>new Intl.DateTimeFormat(loc(),{timeZone:z,timeZoneName:n}).formatToParts(new Date()).find(x=>x.type==="timeZoneName").value;return pre+p("longGeneric")+" ("+p("shortOffset")+")"}catch(e){return pre+z}};
+const tzName=()=>{const z=zone(),x=(ZM[st.c]||[]).find(y=>y[0]===z);return zLabel(z,x&&x[1])};
+// midnight of a calendar day (month 1-12) in a zone, as ms
+const zMid=(y,m,d,z)=>{const u=Date.UTC(y,m-1,d);let t=u-offAt(u,z);return u-offAt(t,z)};
 let st={c:null,h:false,b:false,open:{},ropen:{},sel:null};
 try{st.sel=JSON.parse(localStorage.getItem("rw-series")||"null")}catch(e){}
 const ALL=GR.flatMap(g=>g[1]);if(!Array.isArray(st.sel))st.sel=ALL.slice();
@@ -205,9 +238,9 @@ const lang=()=>(C.find(x=>x[0]===st.c)||["","en"])[1];
 const loc=()=>LC[st.c]||"en-US";
 const rn=cc=>{try{return new Intl.DisplayNames([loc()],{type:"region"}).of(cc)}catch(e){return cc}};
 const L=()=>T[lang()];
-const fmt=(iso,o)=>new Date(iso).toLocaleString(loc(),o);
+const fmt=(iso,o)=>new Date(iso).toLocaleString(loc(),{...o,timeZone:zone()});
 // day of the month as a bare number: Japanese and Chinese write "20日", which is too wide for the date column
-const dnum=iso=>{const p=new Intl.DateTimeFormat(loc(),{day:"numeric"}).formatToParts(new Date(iso)).find(x=>x.type==="day");return p?p.value:fmt(iso,{day:"numeric"})};
+const dnum=iso=>{const p=new Intl.DateTimeFormat(loc(),{day:"numeric",timeZone:zone()}).formatToParts(new Date(iso)).find(x=>x.type==="day");return p?p.value:fmt(iso,{day:"numeric"})};
 const sname=(e,k)=>k[0]==="="?k.slice(1):(k==="feature"?L().feature:(["wec","imsa","n24"].includes(e.s)&&L().wec[k])||L().ss[k]||k);
 function mapSvg(e,big){
   const d=MAPS[e.m];
@@ -300,13 +333,14 @@ function results(){
     return `<div class="ev res${home?" home":""}${op?" open":""}"${live?' data-f1="1"':""} data-id="${id}"><button aria-expanded="${op}"><div class="date">${d1===d2?esc(d2):esc(d1)+"–"+esc(d2)}<small>${esc(mon)}</small></div><div><span class="tag t-${e.s}">${SN[e.s]}</span> <h3>${esc(e.n)}</h3><div class="meta"><span>${esc(e.city)}, ${esc(rn(e.cc))}</span>${r?`<span class="chip home">${esc(l.resOk)}</span>`:""}</div></div><span class="arr">›</span></button><div class="panel">${tbl}</div></div>`}).join("");  $("rsv").querySelectorAll(".ev.open[data-f1]").forEach(p=>{const pn=p.querySelector(".panel");if(!pn.innerHTML)f1load(EV.find(x=>x.id===p.dataset.id),pn)});
 }
 function weekend(){
-  const l=L(),now=new Date(),wd=now.getDay(),fri=new Date(now);fri.setHours(0,0,0,0);
-  fri.setDate(fri.getDate()+(wd>=5||wd===0?-((wd+2)%7):5-wd));
-  const end=new Date(fri);end.setDate(end.getDate()+3);
+  const l=L(),z=zone(),p={};for(const x of new Intl.DateTimeFormat("en-US",{timeZone:z,year:"numeric",month:"numeric",day:"numeric",weekday:"short"}).formatToParts(new Date()))p[x.type]=x.value;
+  const wd=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(p.weekday),dd=+p.day+(wd>=5||wd===0?-((wd+2)%7):5-wd);
+  // this weekend runs from Friday 00:00 to Monday 00:00 in the chosen time zone
+  const fri=new Date(zMid(+p.year,+p.month,dd,z)),end=new Date(zMid(+p.year,+p.month,dd+3,z));
   const items=[];for(const e of EV){if(!on(e.s)||(st.h&&e.cc!==st.c)||(st.b&&!e.cl))continue;for(const [k,t] of e.ss){const ms=Date.parse(t);if(ms>=+fri&&ms<+end)items.push({e,k,t,ms})}}
   items.sort((a,b)=>a.ms-b.ms);
-  const sun=new Date(end-1),df={weekday:"long",day:"numeric",month:"long"};
-  let h=`<h2 class="wkh">${esc(F(l.wkT,{a:fri.toLocaleDateString(loc(),{day:"numeric",month:"long"}),b:sun.toLocaleDateString(loc(),{day:"numeric",month:"long"})}))}</h2>`;
+  const sun=new Date(end-1),df={weekday:"long",day:"numeric",month:"long",timeZone:z};
+  let h=`<h2 class="wkh">${esc(F(l.wkT,{a:fri.toLocaleDateString(loc(),{day:"numeric",month:"long",timeZone:z}),b:sun.toLocaleDateString(loc(),{day:"numeric",month:"long",timeZone:z})}))}</h2>`;
   if(!items.length){$("wkv").innerHTML=h+`<p class="empty">${esc(l.wkNone)}</p>`;return}
   const by={};for(const x of items){const k=new Date(x.ms).toLocaleDateString(loc(),df);(by[k]=by[k]||[]).push(x)}
   h+=`<div class="days">`+Object.entries(by).map(([d,xs])=>`<div class="day"><h3>${esc(d.charAt(0).toUpperCase()+d.slice(1))}</h3>${xs.map(({e,k,t})=>`<div class="it${e.cc===st.c?" home":""}"><time>${esc(fmt(t,{hour:"2-digit",minute:"2-digit"}))}</time><div><span class="tag t-${e.s}">${SN[e.s]}</span> <b>${esc(e.n)}</b><small>${esc(sname(e,k))} · ${esc(e.city)}</small></div>${gcal(e,k,t)}</div>`).join("")}</div>`).join("")+`</div>`;
@@ -328,7 +362,10 @@ function render(){
   $("pgrid").innerHTML=GR.map(([g,ss])=>`<div class="pg"><h4>${esc(l[g])}<button data-g="${g}">${ss.every(on)?esc(l.clr):esc(l.all)}</button></h4>${ss.map(s=>`<label><input type="checkbox" value="${s}"${on(s)?" checked":""}><i class="t-${s}"></i>${esc(SF[s])}<small>${cnt[s]||0}</small></label>`).join("")}</div>`).join("");
   $("pAll").textContent=l.all;$("pNone").textContent=l.clr;$("pGo").textContent=l.done;$("fBig").textContent=l.big;$("fHome").textContent=l.home;$("hK").textContent=l.next;
   $("fHome").hidden=st.c==="XX";
-  $("note").textContent=F(l.note,{z:tz})+" "+l.chk+" "+new Date(CHECKED+"T12:00Z").toLocaleDateString(loc(),{day:"numeric",month:"long",year:"numeric"})+".";
+  const zl=ZM[st.c];
+  $("note").textContent=F(Z1[st.c]||zl?l.zC:l.zD,{z:tzName()})+(zl?" "+l.zM:"")+" "+l.note+" "+l.chk+" "+new Date(CHECKED+"T12:00Z").toLocaleDateString(loc(),{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"})+".";
+  $("tzw").hidden=!zl;
+  if(zl){$("tzT").textContent=l.tzL;const cur=zone();$("tzs").innerHTML=zl.filter(x=>zOk(x[0])).map(([z,city])=>`<option value="${esc(z)}"${z===cur?" selected":""}>${esc(zLabel(z,city))}</option>`).join("")}
   let ev=EV.filter(e=>!gone(e,now)&&on(e.s)&&(!st.h||e.cc===st.c)&&(!st.b||e.cl));
   if(!ev.length){$("list").innerHTML=`<p class="empty">${esc(st.sel.length?l.none:l.none2)}</p>`;return}
   let html="",mo="";
@@ -368,10 +405,11 @@ function tick(){
   const v=[[Math.floor(s/86400),l.d],[Math.floor(s%86400/3600),l.h],[Math.floor(s%3600/60),l.m],[s%60,l.s]];
   $("cd").innerHTML=v.map(([n,u])=>`<div><b>${String(n).padStart(2,"0")}</b><small>${u}</small></div>`).join("");
 }
-function choose(c){st.c=c;try{localStorage.setItem("rw-country",c)}catch(e){}$("gate").hidden=true;hero();render()}
+function choose(c){st.c=c;zc={};try{localStorage.setItem("rw-country",c)}catch(e){}$("gate").hidden=true;hero();render()}
 $("glist").addEventListener("input",ev=>{if(ev.target.id!=="gq")return;const q=ev.target.value.trim().toLowerCase();document.querySelectorAll("#glist button[data-c]").forEach(b=>b.hidden=!!q&&!b.dataset.n.includes(q));document.querySelectorAll("#glist h3").forEach(h=>h.classList.toggle("hid",!!q))});
 $("glist").addEventListener("click",ev=>{const b=ev.target.closest("button[data-c]");if(b)choose(b.dataset.c)});
 $("cbtn").addEventListener("click",gate);
+$("tzs").addEventListener("change",ev=>{zs[st.c]=ev.target.value;zc={};try{localStorage.setItem("rw-tz",JSON.stringify(zs))}catch(e){}hero();render()});
 $("bar").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;
   if(b.id==="sbtn"){const p=$("picker");p.hidden=!p.hidden;b.setAttribute("aria-expanded",!p.hidden);return}
   if(b.dataset.b){st.b=!st.b;b.setAttribute("aria-pressed",st.b)}
