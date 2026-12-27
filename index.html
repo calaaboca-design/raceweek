@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="raceweek-build" content="d71680e">
+<meta charset="utf-8"><meta name="raceweek-build" content="946b274">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Motorsport calendar</title>
 <!-- site icon: the RW logo (source in src/icon.svg) -->
@@ -46,8 +46,9 @@ header .wrap{display:flex;align-items:center;gap:12px;justify-content:space-betw
 .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
 .bar button{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 16px;min-height:44px;font-weight:600}
 .bar button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
-.tzw{flex:1 1 260px;display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding-left:16px;min-height:44px;font-weight:600}
+.tzw{flex:1 1 100%;display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding-left:16px;min-height:44px;font-weight:600}
 .tzw[hidden]{display:none}
+.tzw span{white-space:nowrap}
 .tzw select{flex:1 1 auto;width:100%;background:transparent;color:var(--mute);border:0;font:500 16px Barlow,system-ui,sans-serif;padding:10px 12px 10px 0;min-height:44px}
 .tzw option{background:var(--panel);color:var(--ink)}
 .sbtn{flex:1 1 260px;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left}
@@ -175,7 +176,7 @@ header .wrap{display:flex;align-items:center;gap:12px;justify-content:space-betw
   <div id="wkv" hidden></div>
   <div id="rsv" hidden></div>
   <p class="note" id="note"></p>
-  <p class="ver">RACEWEEK · 27.0</p>
+  <p class="ver">RACEWEEK · 27.0.1</p>
   <p class="note" style="border:0;margin-top:0;padding-top:0">Circuit maps: <a href="https://www.openstreetmap.org/copyright" style="color:inherit">© OpenStreetMap contributors</a> and <a href="https://github.com/bacinger/f1-circuits" style="color:inherit">bacinger/f1-circuits</a>.</p>
 </div></main>
 <script>
