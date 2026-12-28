@@ -16,7 +16,7 @@ LL = {
 "Jyväskylä":(62.24,25.75),"Knoxville":(35.96,-83.92),"Lamia":(38.90,22.43),"Las Palmas":(28.12,-15.43),
 "Monte Carlo":(43.74,7.42),"Naivasha":(-0.72,36.43),"Rijeka":(45.33,14.44),"Rome":(41.9,12.5),"Scotland":(56.5,-4.2),
 "Tartu":(58.38,26.72),"Toyota City":(35.08,137.16),"Umeå":(63.83,20.26),"Nürburg":(50.33,6.95),
-"Loulé":(37.14,-8.02),"Marrakech":(31.63,-7.99),
+"Loulé":(37.14,-8.02),"Portimão":(37.23,-8.63),"Marrakech":(31.63,-7.99),
 }
 # exact spots (stadiums, street circuits, road courses) so the zoomable map lands on the venue
 EXACT = {

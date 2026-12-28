@@ -108,19 +108,20 @@ for n,c,city,cc,tz,days,rt in fe:
         sfx="" if len(days)==1 else str(i+1)
         ss+= [("quali"+sfx,d,plus(rt,-275)),("race"+sfx,d,rt)]
     add("fe",rnd,n,c,city,cc,tz,ss,dh=len(days)>1); rnd+=len(days)
-# IndyCar 2027 (qualifying day before, race last day; times estimated)
+# IndyCar 2027 (qualifying day before, race last day; times estimated from the FOX broadcast start times of 15 Dec 2026)
 ic=[("Grand Prix of St. Petersburg","Streets of St. Petersburg","St. Petersburg","US",ET,"2027-03-07","12:00"),
 ("Phoenix","Phoenix Raceway","Avondale","US",MT,"2027-03-13","19:00"),
 ("Grand Prix of Arlington","Streets of Arlington","Arlington","US",CT,"2027-03-21","12:00"),
 ("Grand Prix of Alabama","Barber Motorsports Park","Birmingham","US",CT,"2027-04-04","12:00"),
-("Grand Prix of Long Beach","Streets of Long Beach","Long Beach","US",PT,"2027-04-18","12:30"),
-("Sonsio Grand Prix","Indianapolis Motor Speedway","Indianapolis","US",ET,"2027-05-15","15:30"),
+("Grand Prix of Long Beach","Streets of Long Beach","Long Beach","US",PT,"2027-04-18","14:30"),
+("Kansas","Kansas Speedway","Kansas City","US",CT,"2027-05-08","14:00"),
+("Sonsio Grand Prix","Indianapolis Motor Speedway","Indianapolis","US",ET,"2027-05-15","14:00"),
 ("Indianapolis 500","Indianapolis Motor Speedway (oval)","Indianapolis","US",ET,"2027-05-30","12:45"),
 ("Detroit Grand Prix","Streets of Detroit","Detroit","US",ET,"2027-06-06","12:00"),
-("World Wide Technology Raceway","World Wide Technology Raceway","Madison","US",CT,"2027-06-13","14:00"),
-("Road America","Road America","Elkhart Lake","US",CT,"2027-06-27","11:00"),
+("World Wide Technology Raceway","World Wide Technology Raceway","Madison","US",CT,"2027-06-13","19:00"),
+("Road America","Road America","Elkhart Lake","US",CT,"2027-06-27","13:00"),
 ("Mid-Ohio","Mid-Ohio Sports Car Course","Lexington","US",ET,"2027-07-04","12:00"),
-("Barcelona","Circuit de Barcelona-Catalunya","Barcelona","ES","Europe/Madrid","2027-07-18","15:00"),
+("Barcelona","Circuit de Barcelona-Catalunya","Barcelona","ES","Europe/Madrid","2027-07-18","18:00"),
 ("Grand Prix of Portland","Portland International Raceway","Portland","US",PT,"2027-08-01","12:00"),
 ("Ontario Honda Dealers Indy Toronto","Markham Street Circuit","Markham","CA","America/Toronto","2027-08-15","12:00"),
 ("Milwaukee Mile Race 1","Milwaukee Mile","West Allis","US",CT,"2027-08-28","15:00"),
@@ -178,8 +179,8 @@ wr=[("Rallye Monte-Carlo","Monte Carlo","MC","Europe/Monaco","2027-01-21",1),("R
 ("Rally Saudi Arabia","Jeddah","SA","Asia/Riyadh","2027-11-25",0)]
 for i,(n,city,cc,tz,d,cl) in enumerate(wr,1):
     d0=D(d); add("wrc",i,n,"Special stages around "+city,city,cc,tz,[("start",d,"19:00"),("power",str(d0+dt.timedelta(days=3)),"13:15")],cl=cl)
-# Dakar 2027
-add("dakar",1,"Dakar Rally","Portugal to Morocco","Loulé → Marrakech","PT","Europe/Lisbon",[("prologue","2027-01-09","10:00"),("stage1","2027-01-10","08:00")],cl=1)
+# Dakar 2027 (start base moved from Loulé/Faro to the Algarve circuit in Portimão, Nov 2026)
+add("dakar",1,"Dakar Rally","Portugal to Morocco","Portimão → Marrakech","PT","Europe/Lisbon",[("prologue","2027-01-09","10:00"),("stage1","2027-01-10","08:00")],cl=1)
 ev[-1]["ss"].append(["finish",at(D("2027-01-23"),"10:00","Africa/Casablanca")])
 # WorldSBK 2027 (provisional)
 sb=[("Australian Round","Phillip Island Grand Prix Circuit","Phillip Island","AU","Australia/Melbourne","2027-02-21"),
@@ -304,7 +305,7 @@ test("motogp","Buriram Test","Chang International Circuit","Buriram","TH","Asia/
 test("moto3","Jerez Test","Circuito de Jerez","Jerez","ES","Europe/Madrid",["2027-02-18","2027-02-19"],"09:00")
 test("moto2","Jerez Test","Circuito de Jerez","Jerez","ES","Europe/Madrid",["2027-02-20","2027-02-21"],"09:00")
 test("wsbk","Jerez Test","Circuito de Jerez","Jerez","ES","Europe/Madrid",["2027-01-20","2027-01-21"],"09:30")
-test("wsbk","Portimão Test","Algarve International Circuit","Portimão","PT","Europe/Lisbon",["2027-01-26","2027-01-27"],"09:30")
+test("wsbk","Portimão Test","Algarve International Circuit","Portimão","PT","Europe/Lisbon",["2027-01-27","2027-01-28"],"09:30")
 test("wsbk","Phillip Island Test","Phillip Island Grand Prix Circuit","Phillip Island","AU","Australia/Melbourne",["2027-02-15","2027-02-16"],"10:00")
 test("imsa","Roar Before the Rolex 24","Daytona International Speedway","Daytona Beach","US",ET,["2027-01-22","2027-01-23","2027-01-24"],"09:00")
 test("wec","Prologue","Lusail International Circuit","Lusail","QA","Asia/Qatar",["2027-03-21","2027-03-22"],"10:00")
