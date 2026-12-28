@@ -51,19 +51,23 @@ header .wrap{display:flex;align-items:center;gap:12px;justify-content:space-betw
 .tzw span{font-size:13px;font-weight:600;color:var(--mute)}
 .tzw select{width:100%;background:transparent;color:var(--ink);border:0;font:600 16px Barlow,system-ui,sans-serif;padding:2px 0;min-height:32px;text-overflow:ellipsis}
 .tzw option{background:var(--panel);color:var(--ink)}
-.sbtn{flex:1 1 260px;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left}
-.sbtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mute);font-weight:500}
-.sbtn b{white-space:nowrap}
+.bar .sbtn{flex:1 1 260px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;text-align:left;padding:8px 14px 8px 16px}
+.sbtn>span{display:grid;gap:2px}
+.sbtn #sT{font-size:13px;font-weight:600;color:var(--mute)}
+.sbtn #sS{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;font-size:16px;line-height:32px}
+.sbtn svg{width:16px;height:16px;transition:transform .2s}
+.sbtn[aria-expanded=true] svg{transform:rotate(180deg)}
+@media(max-width:760px){.bar .tzw{order:-1}.bar .sbtn{order:1}}
 .picker{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin:-8px 0 22px}
 .picker[hidden]{display:none}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:18px}
-.pg h4{margin:0 0 8px;font:600 14px Barlow,sans-serif;color:var(--mute);display:flex;justify-content:space-between;align-items:center}
-.pg h4 button{background:none;border:0;color:var(--red2);font-size:13px;padding:6px 0;min-height:auto}
+.pg h4{margin:0 0 8px;font:600 14px Barlow,sans-serif;color:var(--mute);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pg h4 button{background:none;border:0;color:var(--red2);font-size:13px;padding:6px 0;min-height:auto;flex:none}
 .pg label{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin-bottom:6px;cursor:pointer;min-height:44px;background:#0b0b0c}
 .pg label:has(input:checked){border-color:#52525b;background:#1c1c1f}
-.pg input{width:18px;height:18px;accent-color:var(--red);margin:0}
+.pg input{width:18px;height:18px;accent-color:var(--red);margin:0;flex:none}
 .pg i{width:10px;height:10px;border-radius:50%;flex:none}
-.pg small{margin-left:auto;color:var(--mute)}
+.pg small{margin-left:auto;color:var(--mute);flex:none}
 .pact{display:flex;gap:8px;flex-wrap:wrap;position:sticky;top:var(--hh,60px);z-index:3;background:var(--panel);margin:-16px -16px 14px;padding:12px 16px;border-bottom:1px solid var(--line);border-radius:12px 12px 0 0}
 .pact button{background:#0b0b0c;border:1px solid var(--line);border-radius:8px;padding:8px 14px;min-height:44px;font-weight:600}
 .pact .go{background:var(--red);border-color:var(--red);color:#fff;margin-left:auto}
@@ -71,6 +75,7 @@ header .wrap{display:flex;align-items:center;gap:12px;justify-content:space-betw
 .tabs button{background:none;border:0;border-radius:7px;padding:8px 18px;min-height:40px;font-weight:600;color:var(--mute)}
 .tabs button[aria-selected=true]{background:var(--red);color:#fff}
 @media(max-width:480px){.tabs{display:flex;width:100%}.tabs button{flex:1 1 auto;padding:8px 8px;font-size:14px;line-height:1.15}}
+@media(max-width:360px){.tabs button{padding:8px 4px;font-size:13px}}
 .res table{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 16px}.res th{text-align:left;color:var(--mute);font-weight:600;font-size:13px;padding:4px 6px;border-bottom:1px solid var(--line)}.res td{padding:5px 6px;border-bottom:1px solid var(--line)}.res td:first-child{width:2.5em;font-weight:700}.res h4{margin:4px 0 2px;font-size:16px}.res .src{font-size:13px;color:var(--mute)}.res .src a,.res .look a{color:inherit}.res .panel{display:none;grid-template-columns:minmax(0,1fr)}.ev.res.open .panel{display:block}
 .wkh{margin:0 0 14px;font-size:28px}
 .days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
@@ -166,7 +171,7 @@ header .wrap{display:flex;align-items:center;gap:12px;justify-content:space-betw
 <main class="band"><div class="wrap">
   <div class="tabs" role="tablist"><button role="tab" id="tCal" data-v="cal" aria-selected="true"></button><button role="tab" id="tWk" data-v="wk" aria-selected="false"></button><button role="tab" id="tRes" data-v="res" aria-selected="false"></button></div>
   <div class="bar" id="bar">
-    <button class="sbtn" id="sbtn" aria-expanded="false" aria-controls="picker"><b id="sT">Series</b><span id="sS"></span><b>▾</b></button>
+    <button class="sbtn" id="sbtn" aria-expanded="false" aria-controls="picker"><span><span id="sT">Series</span><b id="sS"></b></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <button data-b="1" aria-pressed="false" id="fBig">Big races</button>
     <button data-h="1" aria-pressed="false" id="fHome">Only my country</button>
     <label class="tzw" id="tzw" hidden><span id="tzT">Time zone</span><select id="tzs"></select></label>
@@ -359,7 +364,7 @@ function render(){
   const l=L();document.documentElement.lang=lang();
   $("cbtn").textContent=st.c==="XX"?l.other:rn(st.c);
   $("sT").textContent=l.series;
-  $("sS").textContent=st.sel.length===ALL.length?F(l.allS,{n:ALL.length}):st.sel.length?st.sel.map(s=>SN[s]).join(", "):l.noneS;
+  {const n=st.sel.length,ord=ALL.filter(s=>st.sel.includes(s));$("sS").textContent=n===ALL.length?F(l.allS,{n:ALL.length}):!n?l.noneS:n<3?ord.map(s=>SN[s]).join(", "):ord.slice(0,2).map(s=>SN[s]).join(", ")+" +"+(n-2);$("sbtn").title=n&&n<ALL.length?ord.map(s=>SN[s]).join(", "):""}
   const now=Date.now();
   const cnt={};for(const e of EV)if(!gone(e,now))cnt[e.s]=(cnt[e.s]||0)+1;
   $("pgrid").innerHTML=GR.map(([g,ss])=>`<div class="pg"><h4>${esc(l[g])}<button data-g="${g}">${ss.every(on)?esc(l.clr):esc(l.all)}</button></h4>${ss.map(s=>`<label><input type="checkbox" value="${s}"${on(s)?" checked":""}><i class="t-${s}"></i>${esc(SF[s])}<small>${cnt[s]||0}</small></label>`).join("")}</div>`).join("");
