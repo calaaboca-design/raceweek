@@ -1,7 +1,7 @@
 """Rebuild the site. Edit these, then run: python3 src/build.py  -> writes index.html at the repository root (the published page)
  (i18n.py + i18n_more.py = UI text in 10 languages; circuits/*.geojson = outlines from bacinger/f1-circuits (MIT); osm/*.json = circuit outlines fetched from OpenStreetMap by osmfetch.py)
  - gen.py: race dates + estimated session times (local times per circuit)
- - official.json: official session times, key "<series>-<round>" (series keys: f1 f2 f3 motogp moto2 moto3 wec fe indycar nascar imsa wrc dakar wsbk supercars supergt dtm tt n24 pikes goodwood ...) -> [[session, UTC ISO "YYYY-MM-DDTHH:MMZ"], ...]
+ - official.json: official session times, key "<series>-<round>" (series keys: f1 f2 f3 motogp moto2 moto3 wec elms fe indycar nascar imsa wrc dakar wsbk supercars supergt dtm tt n24 pikes goodwood ...) -> [[session, UTC ISO "YYYY-MM-DDTHH:MMZ"], ...]
    sessions: f1 fp1 fp2 fp3 sq sprint quali race | motogp fp1 prac quali sprint race | wec hyper race
    others: prac feature quali race quali1 race1 quali2 race2 start power prologue stage1 finish superpole spr; "=Name" = literal label
  - watch.json: where to watch per country/series

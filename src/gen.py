@@ -314,6 +314,17 @@ ctr=[("Santa Cruz do Sul","2027-03-14"),("Cascavel","2027-04-11"),("Chapecó","2
 for i,(k,d) in enumerate(ctr,1):
     c,city,tz=BRV[k]
     add("copatruck",i,k+(" (final)" if i==len(ctr) else ""),c,city,"BR",tz,[("quali",str(D(d)-dt.timedelta(days=1)),"14:00"),("race1",d,"12:30"),("race2",d,"13:05")])
+# ---------- ELMS (added 2026-12-28) ----------
+# European Le Mans Series 2027 (calendar of 3 Jul 2026, Portimão moved to 16 Oct on 22 Sep 2026); six 4-hour races.
+# Race start times come from each race page on europeanlemansseries.com (track time) and are in official.json; the times here are only a fallback.
+el=[("4 Hours of Barcelona","Circuit de Barcelona-Catalunya","Barcelona","ES","Europe/Madrid","2027-03-13","12:00"),
+("4 Hours of Le Castellet","Circuit Paul Ricard","Le Castellet","FR","Europe/Paris","2027-05-01","17:00"),
+("4 Hours of Imola","Autodromo Enzo e Dino Ferrari","Imola","IT","Europe/Rome","2027-07-04","14:00"),
+("4 Hours of Spa-Francorchamps","Spa-Francorchamps","Stavelot","BE","Europe/Brussels","2027-08-22","13:00"),
+("Goodyear 4 Hours of Silverstone","Silverstone","Silverstone","GB","Europe/London","2027-09-05","13:00"),
+("4 Hours of Portimão","Algarve International Circuit","Portimão","PT","Europe/Lisbon","2027-10-16","14:30")]
+for i,(n,c,city,cc,tz,d,t) in enumerate(el,1):
+    add("elms",i,n,c,city,cc,tz,[("race",d,t)],len="4h")
 # Pre-season and official tests (t=1). Dates official; daily start times estimated.
 def test(s,n,c,city,cc,tz,days,hm):
     add(s,0,n,c,city,cc,tz,[(f"day{i+1}",d,hm) for i,d in enumerate(days)],t=1)
@@ -327,6 +338,7 @@ test("wsbk","Jerez Test","Circuito de Jerez","Jerez","ES","Europe/Madrid",["2027
 test("wsbk","Portimão Test","Algarve International Circuit","Portimão","PT","Europe/Lisbon",["2027-01-27","2027-01-28"],"09:30")
 test("wsbk","Phillip Island Test","Phillip Island Grand Prix Circuit","Phillip Island","AU","Australia/Melbourne",["2027-02-15","2027-02-16"],"10:00")
 test("imsa","Roar Before the Rolex 24","Daytona International Speedway","Daytona Beach","US",ET,["2027-01-22","2027-01-23","2027-01-24"],"09:00")
+test("elms","Prologue","Circuit de Barcelona-Catalunya","Barcelona","ES","Europe/Madrid",["2027-03-08","2027-03-09"],"09:00")
 test("wec","Prologue","Lusail International Circuit","Lusail","QA","Asia/Qatar",["2027-03-21","2027-03-22"],"10:00")
 test("indycar","Phoenix Open Test","Phoenix Raceway","Avondale","US",MT,["2027-02-23","2027-02-24"],"10:00")
 test("indycar","Indy 500 Open Test","Indianapolis Motor Speedway (oval)","Indianapolis","US",ET,["2027-05-04","2027-05-05"],"09:00")

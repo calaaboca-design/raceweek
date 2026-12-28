@@ -69,6 +69,18 @@
     "https://www.band.com.br/esportes/velocidade",
     "free"
    ]
+  ],
+  "elms": [
+   [
+    "BandSports",
+    "https://www.band.uol.com.br/bandsports",
+    "pay"
+   ],
+   [
+    "FIAWEC+",
+    "https://plus.fiawec.com/",
+    "free"
+   ]
   ]
  },
  "PT": {
@@ -91,6 +103,18 @@
     "FIA WEC TV",
     "https://www.fiawec.com/",
     "pay"
+   ]
+  ],
+  "elms": [
+   [
+    "Sport TV",
+    "https://www.sporttv.pt/",
+    "pay"
+   ],
+   [
+    "FIAWEC+",
+    "https://plus.fiawec.com/",
+    "free"
    ]
   ]
  },
@@ -163,6 +187,18 @@
     "https://www.peacocktv.com/",
     "pay"
    ]
+  ],
+  "elms": [
+   [
+    "beIN Sports",
+    "https://www.beinsports.com/en-us/",
+    "pay"
+   ],
+   [
+    "FIAWEC+",
+    "https://plus.fiawec.com/",
+    "free"
+   ]
   ]
  },
  "GB": {
@@ -216,6 +252,18 @@
    [
     "ITV4",
     "https://www.itv.com/",
+    "free"
+   ]
+  ],
+  "elms": [
+   [
+    "TNT Sports",
+    "https://www.tntsports.co.uk/",
+    "pay"
+   ],
+   [
+    "FIAWEC+",
+    "https://plus.fiawec.com/",
     "free"
    ]
   ]
@@ -423,6 +471,13 @@
     "https://www.youtube.com/results?search_query=esporte+na+band+copa+truck",
     "guide"
    ]
+  ],
+  "elms": [
+   [
+    "FIAWEC+",
+    "https://plus.fiawec.com/",
+    "free"
+   ]
   ]
  },
  "AR": {
@@ -448,6 +503,18 @@
     "Disney+",
     "https://www.disneyplus.com/es-ar",
     "pay"
+   ]
+  ],
+  "elms": [
+   [
+    "DAZN",
+    "https://www.dazn.com/es-AR",
+    "pay"
+   ],
+   [
+    "FIAWEC+",
+    "https://plus.fiawec.com/",
+    "free"
    ]
   ]
  },
@@ -480,6 +547,18 @@
     "https://www.disneyplus.com/es-mx",
     "pay"
    ]
+  ],
+  "elms": [
+   [
+    "DAZN",
+    "https://www.dazn.com/es-MX",
+    "pay"
+   ],
+   [
+    "FIAWEC+",
+    "https://plus.fiawec.com/",
+    "free"
+   ]
   ]
  },
  "ES": {
@@ -495,6 +574,18 @@
     "DAZN",
     "https://www.dazn.com/es-ES",
     "pay"
+   ]
+  ],
+  "elms": [
+   [
+    "DAZN",
+    "https://www.dazn.com/es-ES",
+    "pay"
+   ],
+   [
+    "FIAWEC+",
+    "https://plus.fiawec.com/",
+    "free"
    ]
   ]
  },
@@ -512,6 +603,18 @@
     "https://sport.sky.it/motogp",
     "pay"
    ]
+  ],
+  "elms": [
+   [
+    "Sky Sport (ACI Sport)",
+    "https://sport.sky.it/",
+    "pay"
+   ],
+   [
+    "FIAWEC+",
+    "https://plus.fiawec.com/",
+    "free"
+   ]
   ]
  },
  "FR": {
@@ -527,6 +630,18 @@
     "Canal+",
     "https://www.canalplus.com/",
     "pay"
+   ]
+  ],
+  "elms": [
+   [
+    "Eurosport / Max",
+    "https://www.eurosport.fr/",
+    "pay"
+   ],
+   [
+    "FIAWEC+",
+    "https://plus.fiawec.com/",
+    "free"
    ]
   ]
  },
@@ -553,6 +668,18 @@
     "DF1",
     "https://www.df1.de/",
     "pay"
+   ]
+  ],
+  "elms": [
+   [
+    "sportdigital",
+    "https://www.sportdigital.de/",
+    "pay"
+   ],
+   [
+    "FIAWEC+",
+    "https://plus.fiawec.com/",
+    "free"
    ]
   ]
  }

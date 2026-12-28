@@ -1,6 +1,6 @@
 # RACEWEEK
 
-A motorsport calendar for the 2027 season: 29 series, 60 countries, 10 languages, session times in the time zone of the country picked (a Time zone menu for countries with more than one; "Other country" uses the device's zone), circuit maps, where to watch, a this-weekend view and results of finished races.
+A motorsport calendar for the 2027 season: 30 series, 60 countries, 10 languages, session times in the time zone of the country picked (a Time zone menu for countries with more than one; "Other country" uses the device's zone), circuit maps, where to watch, a this-weekend view and results of finished races.
 
 Live site: https://getraceweek.com (GitHub Pages, from `main`, root folder; the old github.io address redirects there)
 
