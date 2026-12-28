@@ -16,7 +16,9 @@ LL = {
 "Jyväskylä":(62.24,25.75),"Knoxville":(35.96,-83.92),"Lamia":(38.90,22.43),"Las Palmas":(28.12,-15.43),
 "Monte Carlo":(43.74,7.42),"Naivasha":(-0.72,36.43),"Rijeka":(45.33,14.44),"Rome":(41.9,12.5),"Scotland":(56.5,-4.2),
 "Tartu":(58.38,26.72),"Toyota City":(35.08,137.16),"Umeå":(63.83,20.26),"Nürburg":(50.33,6.95),
-"Loulé":(37.14,-8.02),"Portimão":(37.23,-8.63),"Marrakech":(31.63,-7.99),
+"Loulé":(37.14,-8.02),"Portimão":(37.23,-8.63),
+"Chapecó":(-27.10,-52.62),"Brasília":(-15.77,-47.90),"Cuiabá":(-15.60,-56.10),"Mogi Guaçu":(-22.37,-46.94),"Cascavel":(-24.96,-53.46),
+"Santa Cruz do Sul":(-29.72,-52.43),"Curvelo":(-18.76,-44.43),"Nova Santa Rita":(-29.85,-51.28),"Viamão":(-30.08,-51.02),"Londrina":(-23.31,-51.16),"Marrakech":(31.63,-7.99),
 }
 # exact spots (stadiums, street circuits, road courses) so the zoomable map lands on the venue
 EXACT = {
@@ -42,7 +44,7 @@ def kind(e):
     if s == "mxgp": return "mx"
     if c in ("Pikes Peak Highway", "Goodwood hill"): return "hill"
     if c in ROADS: return "roads"
-    if c == "Ruapuna Raceway": return "circuit"
+    if c == "Ruapuna Raceway" or s in ("stockcar", "copatruck"): return "circuit"
     return "street"
 def attach(e):
     """Add ll (and ll2 for a point-to-point route) and k to an event without a map. Returns False if the city is unknown."""

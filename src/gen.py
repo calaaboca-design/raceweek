@@ -295,6 +295,25 @@ for i,(d,n,city,cc,tz) in enumerate(mx,1):
     add("mxgp",i,"MXGP of "+n,"Motocross track, "+city,city,cc,tz,[("=MXGP race 1",d,"14:15"),("=MXGP race 2",d,"17:10")],nomap=1)
 add("pikes",1,"Pikes Peak Hill Climb","Pikes Peak Highway","Colorado Springs","US","America/Denver",[("=Race day",  "2027-06-27","08:00")],cl=1,nomap=1)
 add("goodwood",1,"Goodwood Festival of Speed","Goodwood hill","Chichester","GB","Europe/London",[("=Gates open","2027-07-15","08:00"),("=Sunday shootout","2027-07-18","15:00")],nomap=1)
+# ---------- Brazilian series (added 2026-12-28) ----------
+BRT="America/Sao_Paulo"
+BRV={"Chapecó":("Autódromo Márcio Vaccaro","Chapecó",BRT),"Interlagos":("Interlagos","São Paulo",BRT),"Brasília":("Autódromo Internacional Nelson Piquet","Brasília",BRT),
+"Goiânia":("Autódromo de Goiânia","Goiânia",BRT),"Cuiabá":("Autódromo Internacional de Mato Grosso","Cuiabá","America/Cuiaba"),"Velocitta":("Autódromo Velocitta","Mogi Guaçu",BRT),
+"Cascavel":("Autódromo Zilmar Beux","Cascavel",BRT),"Santa Cruz do Sul":("Autódromo Internacional de Santa Cruz do Sul","Santa Cruz do Sul",BRT),
+"Curvelo":("Circuito dos Cristais","Curvelo",BRT),"Velopark":("Velopark","Nova Santa Rita",BRT),"Tarumã":("Autódromo Internacional de Tarumã","Viamão",BRT),
+"Londrina":("Autódromo Internacional Ayrton Senna","Londrina",BRT)}
+# Stock Car Pro Series 2027 (Grupo Veloci calendar of 17 Dec 2026): sprint Saturday, main race Sunday; times estimated
+stc=[("Chapecó","2027-03-07"),("Interlagos","2027-04-04"),("Brasília","2027-04-25"),("Goiânia","2027-05-09"),("Cuiabá","2027-05-23"),("Velocitta","2027-06-20"),
+("Cascavel","2027-07-18"),("Goiânia","2027-08-15"),("Santa Cruz do Sul","2027-09-26"),("Curvelo","2027-10-24"),("Velopark","2027-11-21"),("Interlagos","2027-12-05")]
+for i,(k,d) in enumerate(stc,1):
+    c,city,tz=BRV[k]
+    add("stockcar",i,k+(" (final)" if i==len(stc) else ""),c,city,"BR",tz,[("sprint",str(D(d)-dt.timedelta(days=1)),"10:30"),("feature",d,"13:00")])
+# Copa Truck 2027 (organizer's calendar of 16 Dec 2026; Londrina still to be confirmed): qualifying Saturday, two races on the listed day; times estimated
+ctr=[("Santa Cruz do Sul","2027-03-14"),("Cascavel","2027-04-11"),("Chapecó","2027-05-16"),("Interlagos","2027-06-06"),("Cuiabá","2027-07-04"),
+("Tarumã","2027-08-22"),("Curvelo","2027-09-19"),("Londrina","2027-10-24"),("Goiânia","2027-12-12")]
+for i,(k,d) in enumerate(ctr,1):
+    c,city,tz=BRV[k]
+    add("copatruck",i,k+(" (final)" if i==len(ctr) else ""),c,city,"BR",tz,[("quali",str(D(d)-dt.timedelta(days=1)),"14:00"),("race1",d,"12:30"),("race2",d,"13:05")])
 # Pre-season and official tests (t=1). Dates official; daily start times estimated.
 def test(s,n,c,city,cc,tz,days,hm):
     add(s,0,n,c,city,cc,tz,[(f"day{i+1}",d,hm) for i,d in enumerate(days)],t=1)

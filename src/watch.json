@@ -40,6 +40,35 @@
     "https://www.youtube.com/results?search_query=esporte+na+band+wec",
     "free"
    ]
+  ],
+  "stockcar": [
+   [
+    "Band",
+    "https://www.band.com.br/esportes/automobilismo/stock-car",
+    "free"
+   ],
+   [
+    "BandSports",
+    "https://www.band.uol.com.br/bandsports",
+    "pay"
+   ],
+   [
+    "Esporte na Band (YouTube)",
+    "https://www.youtube.com/results?search_query=esporte+na+band+stock+car",
+    "free"
+   ]
+  ],
+  "copatruck": [
+   [
+    "Esporte na Band (YouTube)",
+    "https://www.youtube.com/results?search_query=esporte+na+band+copa+truck",
+    "free"
+   ],
+   [
+    "Band",
+    "https://www.band.com.br/esportes/velocidade",
+    "free"
+   ]
   ]
  },
  "PT": {
@@ -378,6 +407,20 @@
    [
     "Goodwood",
     "https://www.goodwood.com/",
+    "guide"
+   ]
+  ],
+  "stockcar": [
+   [
+    "Stock Car",
+    "https://www.band.com.br/esportes/automobilismo/stock-car",
+    "guide"
+   ]
+  ],
+  "copatruck": [
+   [
+    "Copa Truck",
+    "https://www.youtube.com/results?search_query=esporte+na+band+copa+truck",
     "guide"
    ]
   ]
