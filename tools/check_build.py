@@ -31,6 +31,9 @@ need(not [c for c in C if c not in z1 and c not in zm],f"countries with no time 
 for z in list(z1.values())+[z for l in zm.values() for z in l]:
     try: ZoneInfo(z)
     except Exception: bad.append(f"unknown time zone {z}")
+# the calendar lists events in the order they start (an event that ends later must not push an earlier start down)
+st=[(e["ss"][0][1],e["ss"][-1][1]) for e in ev]
+need(st==sorted(st),"events are not in order of their first session")
 series=sorted({e["s"] for e in ev})
 need(len(series)>=27,f"only {len(series)} series in data")
 print(f"{len(ev)} events, {len(series)} series, version {m.group(1) if m else '?'}")

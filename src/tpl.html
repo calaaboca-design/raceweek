@@ -378,7 +378,7 @@ function render(){
   if(!ev.length){$("list").innerHTML=`<p class="empty">${esc(st.sel.length?l.none:l.none2)}</p>`;return}
   let html="",mo="";
   for(const e of ev){
-    const m=fmt(last(e),{month:"long",year:"numeric"});
+    const m=fmt(first(e),{month:"long",year:"numeric"});
     if(m!==mo){html+=`<h2 class="month">${esc(m.charAt(0).toUpperCase()+m.slice(1))}</h2>`;mo=m}
     const id=e.id,home=e.cc===st.c;
     const d1=dnum(first(e)),d2=dnum(last(e)),m1=fmt(first(e),{month:"short"}),m2=fmt(last(e),{month:"short"}),mon=m1===m2?m2:m1+"–"+m2;

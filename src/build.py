@@ -40,7 +40,8 @@ for e in ev:
     if e["r"]==0:
         seen[k]=seen.get(k,0)+1; k+=f'x{seen[k]}'
     e["id"]=k
-ev.sort(key=lambda e:e["ss"][-1][1])
+# calendar order: by the start of the first session, then by the last one (a long event like the Dakar sits where it starts)
+ev.sort(key=lambda e:(e["ss"][0][1],e["ss"][-1][1]))
 meta=json.load(open("meta.json"))
 t=open("tpl.html").read()
 j=lambda x:json.dumps(x,ensure_ascii=False,separators=(',',':'))
