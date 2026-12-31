@@ -180,6 +180,7 @@ wr=[("Rallye Monte-Carlo","Monte Carlo","MC","Europe/Monaco","2027-01-21",1),("R
 for i,(n,city,cc,tz,d,cl) in enumerate(wr,1):
     d0=D(d); add("wrc",i,n,"Special stages around "+city,city,cc,tz,[("start",d,"19:00"),("power",str(d0+dt.timedelta(days=3)),"13:15")],cl=cl)
 # Dakar 2027 (start base moved from Loulé/Faro to the Algarve circuit in Portimão, Nov 2026)
+# the prologue and all 12 stages with official first-start times are in official.json ("dakar-1"), which replaces these estimates
 add("dakar",1,"Dakar Rally","Portugal to Morocco","Portimão → Marrakech","PT","Europe/Lisbon",[("prologue","2027-01-09","10:00"),("stage1","2027-01-10","08:00")],cl=1)
 ev[-1]["ss"].append(["finish",at(D("2027-01-23"),"10:00","Africa/Casablanca")])
 # WorldSBK 2027 (provisional)

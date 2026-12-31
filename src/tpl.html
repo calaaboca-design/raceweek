@@ -249,7 +249,8 @@ const L=()=>T[lang()];
 const fmt=(iso,o)=>new Date(iso).toLocaleString(loc(),{...o,timeZone:zone()});
 // day of the month as a bare number: Japanese and Chinese write "20日", which is too wide for the date column
 const dnum=iso=>{const p=new Intl.DateTimeFormat(loc(),{day:"numeric",timeZone:zone()}).formatToParts(new Date(iso)).find(x=>x.type==="day");return p?p.value:fmt(iso,{day:"numeric"})};
-const sname=(e,k)=>k[0]==="="?k.slice(1):(k==="feature"?L().feature:(["wec","imsa","elms","n24"].includes(e.s)&&L().wec[k])||L().ss[k]||k);
+// stage2, stage3 ... reuse the "Stage 1" wording of each language with the stage number (Dakar has a prologue and 12 stages)
+const sname=(e,k)=>k[0]==="="?k.slice(1):(k==="feature"?L().feature:(["wec","imsa","elms","n24"].includes(e.s)&&L().wec[k])||L().ss[k]||(/^stage\d+$/.test(k)?L().ss.stage1.replace("1",k.slice(5)):k));
 function mapSvg(e,big){
   const d=MAPS[e.m];
   if(!e.w){const nf=e.nomap||e.s==="wrc"||e.s==="dakar";return `<svg viewBox="0 0 400 260" aria-hidden="true"><text x="200" y="136" text-anchor="middle" fill="#a1a1aa" font-size="16" font-family="Barlow,sans-serif">${esc(nf?L().nofix:L().nomap)}</text></svg><p>${esc(e.c)}</p>`}
